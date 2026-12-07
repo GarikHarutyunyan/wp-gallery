@@ -15,6 +15,7 @@ import {
   SwitchControl,
 } from '../../controls';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface IMosaicAppearanceSettingsProps {
   settings: IMosaicSettings;
@@ -141,6 +142,7 @@ const MosaicAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&

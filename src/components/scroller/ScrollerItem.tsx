@@ -1,4 +1,5 @@
 import ImageListItemBar from '@mui/material/ImageListItemBar';
+import ReHoverMedia from 'core-components/re-hover-media/ReHoverMedia';
 import clsx from 'clsx';
 import {ActionButton} from 'core-components/action-button';
 import {
@@ -564,6 +565,13 @@ const ScrollerItem: React.FC<IScrollerItemProps> = ({
             size={imageRequestSize}
             wrapperRef={wrapperRef}
             loadedEffect={settings?.loadedEffect}
+          />
+          <ReHoverMedia
+            item={item.image}
+            hoverEffect={hoverEffect}
+            showVideoCover={showVideoCover}
+            sizes={`${imageRequestSize}px`}
+            wrapperRef={wrapperRef}
           />
           <Watermark />
           {showTitle &&

@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import ReHoverMedia from 'core-components/re-hover-media/ReHoverMedia';
 import ReImage from 'core-components/re-image/ReImage';
 import ReVideo from 'core-components/re-video/ReVideo';
 import {ImageType, SizeTypeWidth} from 'data-structures';
@@ -99,6 +100,13 @@ const BlogImage = ({
           }}
         />
       )}
+      <ReHoverMedia
+        item={image}
+        hoverEffect={hoverEffect}
+        showVideoCover={showVideoCover}
+        sizes={imageSizes}
+        wrapperRef={wrapperRef}
+      />
       <Watermark />
     </div>
   );

@@ -36,6 +36,12 @@ export interface IImageDTO {
   checkout_url: string;
   /** CSS object-position used when this image is cropped to fit a layout item. */
   crop_position?: string;
+  /** Optional second image shown on hover. */
+  hover_image?: {
+    id?: number;
+    original: IImageSizeObject;
+    sizes: IImageSizeObject[];
+  } | null;
   image_title?: string;
   image_caption?: string;
   image_alt?: string;

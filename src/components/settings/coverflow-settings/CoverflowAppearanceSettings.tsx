@@ -15,6 +15,7 @@ import {
   LoadedEffectOptions,
 } from 'data-structures';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface ICoverflowAppearanceSettingsProps {
   settings: ICoverflowSettings;
@@ -79,6 +80,7 @@ const CoverflowAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&
@@ -92,7 +94,7 @@ const CoverflowAppearanceSettings = ({
                   }
                 }}
               />
-            </Filter>
+              </Filter>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}

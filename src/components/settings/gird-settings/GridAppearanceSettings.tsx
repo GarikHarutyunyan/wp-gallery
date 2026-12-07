@@ -15,6 +15,7 @@ import {
   SwitchControl,
 } from '../../controls';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface IGridAppearanceSettingsProps {
   settings: IGridSettings;
@@ -155,6 +156,7 @@ const GridAppearanceSettings = ({
                   name={'Hover effect'}
                   value={hoverEffect}
                   options={HoverEffectOptions}
+                  {...useHoverEffectHelper(hoverEffect)}
                   onChange={(inputValue: any) => {
                     if (
                       !isPro &&
@@ -168,7 +170,7 @@ const GridAppearanceSettings = ({
                     }
                   }}
                 />
-              </Filter>
+                </Filter>
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'loadedEffect'}

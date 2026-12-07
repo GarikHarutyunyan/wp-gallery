@@ -15,6 +15,7 @@ import {
   LoadedEffectOptions,
 } from 'data-structures';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface IScrollerAppearanceSettingsProps {
   settings: IScrollerSettings;
@@ -136,6 +137,7 @@ const ScrollerAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&

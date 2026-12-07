@@ -1,6 +1,7 @@
 import {ImageListItemBar} from '@mui/material';
 import clsx from 'clsx';
 import {ActionButton} from 'core-components/action-button';
+import ReHoverMedia from 'core-components/re-hover-media/ReHoverMedia';
 import ReImage from 'core-components/re-image/ReImage';
 import ReVideo from 'core-components/re-video/ReVideo';
 import {
@@ -604,6 +605,13 @@ const PhotoAlbumItem: React.FC<IPhotoAlbumItemProps> = ({
             }}
           />
         )}
+        <ReHoverMedia
+          item={image}
+          hoverEffect={hoverEffect}
+          showVideoCover={settings?.showVideoCover}
+          sizes={imageProps?.sizes}
+          wrapperRef={wrapperRef}
+        />
         <Watermark />
         {showTitle && !isOutsidePosition(titlePosition) && renderTitle(image)}
         {showCaption &&

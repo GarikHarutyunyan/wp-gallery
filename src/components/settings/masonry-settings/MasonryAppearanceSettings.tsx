@@ -15,6 +15,7 @@ import {
   SwitchControl,
 } from '../../controls';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface IMasonryAppearanceSettingsProps {
   settings: IMasonrySettings;
@@ -136,6 +137,7 @@ const MasonryAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&
@@ -149,7 +151,7 @@ const MasonryAppearanceSettings = ({
                   }
                 }}
               />
-            </Filter>
+              </Filter>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}

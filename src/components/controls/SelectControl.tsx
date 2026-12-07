@@ -29,6 +29,8 @@ interface ISelectControlProps {
   size?: ReSize;
   style?: CSSProperties;
   pro?: boolean;
+  helperText?: ReactNode;
+  helperTextColor?: string;
 }
 
 const SelectControl: React.FC<ISelectControlProps> = forwardRef(
@@ -45,6 +47,8 @@ const SelectControl: React.FC<ISelectControlProps> = forwardRef(
       size,
       style,
       pro,
+      helperText,
+      helperTextColor,
     },
     ref
   ) => {
@@ -74,6 +78,14 @@ const SelectControl: React.FC<ISelectControlProps> = forwardRef(
         style={style}
         size={size}
         hiddenLabel={hideLabel}
+        helperText={helperText}
+        FormHelperTextProps={
+          helperTextColor
+            ? {sx: {color: helperTextColor, mt: 0.5, lineHeight: 1.35}}
+            : helperText
+              ? {sx: {mt: 0.5, lineHeight: 1.35}}
+              : undefined
+        }
         inputProps={{renderValue}}
       >
         {options.map(({value, title, render, isDisabled, className, isPro}) => {

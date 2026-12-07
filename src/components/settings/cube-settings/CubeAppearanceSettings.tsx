@@ -15,6 +15,7 @@ import {
   LoadedEffectOptions,
 } from 'data-structures';
 import {Filter} from '../Filter';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 
 interface ICubeAppearanceSettingsProps {
   settings: ICubeSettings;
@@ -103,6 +104,7 @@ const CubeAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&
@@ -116,7 +118,7 @@ const CubeAppearanceSettings = ({
                   }
                 }}
               />
-            </Filter>
+              </Filter>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}

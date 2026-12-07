@@ -9,6 +9,7 @@ import {
   ICardsSettings,
   LoadedEffectOptions,
 } from 'data-structures';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 import {Filter} from '../Filter';
 
 interface ICardsAppearanceSettingsProps {
@@ -47,6 +48,7 @@ const CardsAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&
@@ -60,7 +62,7 @@ const CardsAppearanceSettings = ({
                   }
                 }}
               />
-            </Filter>
+              </Filter>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}

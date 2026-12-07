@@ -8,6 +8,7 @@ import {
   IBlogSettings,
   LoadedEffectOptions,
 } from 'data-structures';
+import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
 import {
   ColorControl,
   SelectControl,
@@ -106,6 +107,7 @@ const BlogAppearanceSettings = ({
                 name={'Hover effect'}
                 value={hoverEffect}
                 options={HoverEffectOptions}
+                {...useHoverEffectHelper(hoverEffect)}
                 onChange={(inputValue: any) => {
                   if (
                     !isPro &&
@@ -119,7 +121,7 @@ const BlogAppearanceSettings = ({
                   }
                 }}
               />
-            </Filter>
+              </Filter>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}
