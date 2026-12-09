@@ -19,9 +19,10 @@ interface IReVideoProps extends VideoHTMLAttributes<HTMLVideoElement> {
   coverImageProps: any;
 }
 
-const buildEmbedGridUrl = (
+export const buildEmbedGridUrl = (
   baseUrl: string,
-  showControls?: boolean
+  showControls?: boolean,
+  enableJsApi?: boolean
 ): string => {
   if (!baseUrl) return '';
   try {
@@ -39,6 +40,9 @@ const buildEmbedGridUrl = (
     } else {
       url.searchParams.set('mute', '1');
       url.searchParams.set('rel', '0');
+      if (enableJsApi) {
+        url.searchParams.set('enablejsapi', '1');
+      }
       const ytId = url.pathname.split('/').filter(Boolean).pop() || '';
       if (ytId) {
         url.searchParams.set('playlist', ytId);

@@ -1,6 +1,7 @@
+import {buildEmbedGridUrl} from 'core-components/re-video/ReVideo';
 import {IImageDTO, ImageType} from 'data-structures/dto/IImageDTO';
 import {isImageSwapHoverEffect} from 'data-structures/enum/HoverEffect';
-import {CSSProperties, ReactElement, useEffect, useRef} from 'react';
+import {CSSProperties, ReactElement, useEffect, useRef, useState} from 'react';
 import {getLargestSrcItem, getSrcSetString} from 'utils/imageSrcSet';
 import './re-hover-media.css';
 
@@ -13,6 +14,26 @@ interface IReHoverMediaProps {
   style?: CSSProperties;
 }
 
+const sendEmbedCommand = (
+  iframe: HTMLIFrameElement | null,
+  embedUrl: string,
+  action: 'play' | 'pause'
+): void => {
+  const targetWindow = iframe?.contentWindow;
+  if (!targetWindow || !embedUrl) {
+    return;
+  }
+  const isVimeo = embedUrl.includes('vimeo.com');
+  const payload = isVimeo
+    ? {method: action}
+    : {
+        event: 'command',
+        func: action === 'play' ? 'playVideo' : 'pauseVideo',
+        args: [],
+      };
+  targetWindow.postMessage(JSON.stringify(payload), '*');
+};
+
 const ReHoverMedia = ({
   item,
   hoverEffect,
@@ -22,23 +43,39 @@ const ReHoverMedia = ({
   style,
 }: IReHoverMediaProps): ReactElement | null => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [hasHoveredEmbed, setHasHoveredEmbed] = useState(false);
   const isSwapEffect = isImageSwapHoverEffect(hoverEffect);
   const hoverImage = item?.hover_image;
-  const shouldPlayVideoOnHover =
+  const isVideo = item?.type === ImageType.VIDEO;
+  const isEmbed = item?.type === ImageType.EMBED;
+  const shouldPlayMediaOnHover =
     isSwapEffect &&
     !hoverImage &&
-    item?.type === ImageType.VIDEO &&
+    (isVideo || isEmbed) &&
     Boolean(showVideoCover) &&
     Boolean(item?.original?.url);
 
   useEffect(() => {
     const wrapperEl = wrapperRef?.current;
-    const videoEl = videoRef.current;
-    if (!shouldPlayVideoOnHover || !wrapperEl || !videoEl) {
+    if (!shouldPlayMediaOnHover || !wrapperEl) {
       return;
     }
 
     const handleMouseEnter = () => {
+      if (isEmbed) {
+        if (!hasHoveredEmbed) {
+          setHasHoveredEmbed(true);
+        } else {
+          sendEmbedCommand(iframeRef.current, item?.original?.url || '', 'play');
+        }
+        return;
+      }
+
+      const videoEl = videoRef.current;
+      if (!videoEl) {
+        return;
+      }
       const playPromise = videoEl.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
@@ -46,7 +83,11 @@ const ReHoverMedia = ({
     };
 
     const handleMouseLeave = () => {
-      videoEl.pause();
+      if (isEmbed) {
+        sendEmbedCommand(iframeRef.current, item?.original?.url || '', 'pause');
+        return;
+      }
+      videoRef.current?.pause();
     };
 
     wrapperEl.addEventListener('mouseenter', handleMouseEnter);
@@ -56,7 +97,13 @@ const ReHoverMedia = ({
       wrapperEl.removeEventListener('mouseenter', handleMouseEnter);
       wrapperEl.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [shouldPlayVideoOnHover, wrapperRef]);
+  }, [
+    shouldPlayMediaOnHover,
+    wrapperRef,
+    isEmbed,
+    hasHoveredEmbed,
+    item?.original?.url,
+  ]);
 
   if (!isSwapEffect || !item) {
     return null;
@@ -92,7 +139,37 @@ const ReHoverMedia = ({
     );
   }
 
-  if (shouldPlayVideoOnHover) {
+  if (shouldPlayMediaOnHover) {
+    if (isEmbed) {
+      const coverUrl = item.sizes?.length
+        ? getLargestSrcItem(item.sizes).src
+        : undefined;
+      return (
+        <iframe
+          ref={iframeRef}
+          className="re-hover-media re-hover-media--embed"
+          src={
+            hasHoveredEmbed
+              ? buildEmbedGridUrl(item.original.url, false, true)
+              : undefined
+          }
+          title={item.alt || item.title || 'Embedded video'}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          style={{
+            ...style,
+            ...(coverUrl
+              ? {
+                  backgroundImage: `url(${coverUrl})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: item.crop_position || 'center center',
+                }
+              : {}),
+          }}
+        />
+      );
+    }
+
     return (
       <video
         ref={videoRef}

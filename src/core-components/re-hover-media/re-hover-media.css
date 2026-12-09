@@ -12,6 +12,11 @@
   z-index: 1;
 }
 
+.re-hover-media--embed {
+  border: 0;
+  background-color: #000;
+}
+
 /* Keep titles, captions, buttons, watermarks, and video icons above hover media */
 .reacg-gallery
   .re-image__wrapper:has(.re-hover-media)
