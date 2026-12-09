@@ -23,7 +23,10 @@ const ScrollerMedia = ({
 }: IScrollerMediaProps) => {
   const srcSetString = getSrcSetString(item.image.sizes);
 
-  if (item.image.type === ImageType.VIDEO) {
+  if (
+    item.image.type === ImageType.VIDEO ||
+    item.image.type === ImageType.EMBED
+  ) {
     return (
       <ReVideo
         wrapperRef={wrapperRef}

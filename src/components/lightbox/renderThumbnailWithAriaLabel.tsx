@@ -95,7 +95,8 @@ const renderThumbnailWithAriaLabel = ({
     );
   }
 
-  if ((slide as {type?: string}).type === 'video') {
+  const slideType = (slide as {type?: string}).type;
+  if (slideType === 'video' || slideType === 'embed') {
     const videoSlide = slide as Slide & {poster?: string};
 
     return (

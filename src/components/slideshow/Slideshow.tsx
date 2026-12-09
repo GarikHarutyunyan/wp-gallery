@@ -10,6 +10,7 @@ import {
   ActionURLSource,
   HeightMode,
   IImageDTO,
+  ImageType,
   ISlideshowSettings,
   LayoutMode,
   LightboxImageAnimation,
@@ -602,7 +603,10 @@ const Slideshow = ({onClick}: ISlideshowProps): ReactElement => {
             )}
           </div>
         ),
-        type: image.type,
+        type: image.type as any,
+        embedUrl: image.original.url,
+        embedWidth: image.original?.width || 1280,
+        embedHeight: image.original?.height || 720,
         sources: [
           {
             src: image.original.url,
@@ -619,7 +623,10 @@ const Slideshow = ({onClick}: ISlideshowProps): ReactElement => {
         alt: image.alt,
         srcSet: srcSet,
         cropPosition: image.crop_position || 'center center',
-        download: {url: image.original.url, filename: image.title},
+        download:
+          image.type === ImageType.EMBED
+            ? false
+            : {url: image.original.url, filename: image.title},
       };
     });
   }, [
@@ -931,7 +938,7 @@ const Slideshow = ({onClick}: ISlideshowProps): ReactElement => {
           delay: slideDuration > 700 ? slideDuration : 700,
           ref: slideshowRef,
         }}
-        slides={slides}
+        slides={slides as any}
         counter={{
           container: {
             style: {
@@ -948,6 +955,36 @@ const Slideshow = ({onClick}: ISlideshowProps): ReactElement => {
         }}
         render={{
           buttonSlideshow: isSlideshowAllowed ? undefined : () => null,
+          slide: ({slide}: any) => {
+            if (slide.type === ImageType.EMBED && slide.embedUrl) {
+              return (
+                <div
+                  className="reacg-lightbox-embed-wrapper"
+                  style={{
+                    width: '100%',
+                    maxWidth: 'min(90vw, 1120px)',
+                    aspectRatio: `${slide.embedWidth || 16} / ${
+                      slide.embedHeight || 9
+                    }`,
+                    maxHeight: '100%',
+                  }}
+                >
+                  <iframe
+                    src={slide.embedUrl}
+                    title={slide.alt || slide.share?.title || 'Embedded video'}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      border: 0,
+                    }}
+                  />
+                </div>
+              );
+            }
+            return undefined;
+          },
           slideFooter: () => <WatermarkOverlay rootRef={slideshowRootRef} />,
           slideContainer: ({slide, children}: any) => (
             <div

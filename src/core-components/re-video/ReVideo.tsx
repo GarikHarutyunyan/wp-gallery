@@ -10,6 +10,7 @@ import {
   VideoHTMLAttributes,
 } from 'react';
 import {getMedianSrcItem, ISrcSetItem} from 'utils/imageSrcSet';
+import {ImageType} from 'data-structures/dto/IImageDTO';
 
 interface IReVideoProps extends VideoHTMLAttributes<HTMLVideoElement> {
   wrapperRef?: any;
@@ -17,6 +18,37 @@ interface IReVideoProps extends VideoHTMLAttributes<HTMLVideoElement> {
   item: any;
   coverImageProps: any;
 }
+
+const buildEmbedGridUrl = (
+  baseUrl: string,
+  showControls?: boolean
+): string => {
+  if (!baseUrl) return '';
+  try {
+    const url = new URL(baseUrl);
+    const controls = showControls === true ? '1' : '0';
+    const isVimeo = url.hostname.includes('vimeo.com');
+
+    url.searchParams.set('autoplay', '1');
+    url.searchParams.set('loop', '1');
+    url.searchParams.set('playsinline', '1');
+    url.searchParams.set('controls', controls);
+
+    if (isVimeo) {
+      url.searchParams.set('muted', '1');
+    } else {
+      url.searchParams.set('mute', '1');
+      url.searchParams.set('rel', '0');
+      const ytId = url.pathname.split('/').filter(Boolean).pop() || '';
+      if (ytId) {
+        url.searchParams.set('playlist', ytId);
+      }
+    }
+    return url.toString();
+  } catch {
+    return baseUrl;
+  }
+};
 
 const ReVideo = ({
   wrapperRef,
@@ -85,9 +117,19 @@ const ReVideo = ({
   };
 
   if (settings.showVideoCover) {
+    const isContain = coverImageProps?.style?.objectFit === 'contain';
+    const resolvedCoverProps =
+      item?.type === ImageType.EMBED && !isContain
+        ? {
+            ...coverImageProps,
+            originalWidth: undefined,
+            originalHeight: undefined,
+          }
+        : coverImageProps;
+
     return (
       <>
-        <ReImage wrapperRef={wrapperRef} {...coverImageProps} />
+        <ReImage wrapperRef={wrapperRef} {...resolvedCoverProps} />
         <PlayArrowIcon
           className={'gallery__video-icon'}
           style={{
@@ -95,6 +137,64 @@ const ReVideo = ({
           }}
         />
       </>
+    );
+  }
+
+  if (item?.type === ImageType.EMBED) {
+    const showControls =
+      typeof settings?.showVideoControls === 'boolean'
+        ? settings.showVideoControls
+        : false;
+    const embedSrc = buildEmbedGridUrl(
+      item?.original?.url || '',
+      showControls
+    );
+    const isAutoHeight = coverImageProps?.style?.height === 'auto';
+    const isContain = coverImageProps?.style?.objectFit === 'contain';
+    const ratio =
+      item?.original?.width && item?.original?.height
+        ? `${item.original.width} / ${item.original.height}`
+        : '16 / 9';
+
+    const iframeStyle: React.CSSProperties =
+      isAutoHeight || isContain
+        ? {
+            width: '100%',
+            height: '100%',
+            ...coverImageProps?.style,
+            ...props.style,
+            display: 'block',
+            border: 0,
+            ...(isAutoHeight ? {aspectRatio: ratio} : {}),
+          }
+        : {
+            ...props.style,
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 'auto',
+            height: 'auto',
+            minWidth: '100%',
+            minHeight: '100%',
+            aspectRatio: ratio,
+            display: 'block',
+            border: 0,
+          };
+
+    if (!showControls) {
+      iframeStyle.pointerEvents = 'none';
+    }
+
+    return (
+      <iframe
+        src={embedSrc}
+        title={item.alt || item.title || 'Embedded video'}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        className={clsx('gallery__video', props.className, 're-image_loaded')}
+        style={iframeStyle}
+      />
     );
   }
 

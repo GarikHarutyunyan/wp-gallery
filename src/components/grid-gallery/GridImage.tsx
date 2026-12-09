@@ -152,7 +152,7 @@ const GridImage = ({
   const isAutoHeight = imageFit === 'auto-height';
   const isContain = imageFit === 'contain';
   const useCoverSize =
-    image.type === ImageType.VIDEO &&
+    (image.type === ImageType.VIDEO || image.type === ImageType.EMBED) &&
     showVideoCover &&
     largestSrcItem?.width &&
     largestSrcItem?.height;
@@ -787,7 +787,8 @@ const GridImage = ({
               }}
             />
           )}
-          {image.type === ImageType.VIDEO && (
+          {(image.type === ImageType.VIDEO ||
+            image.type === ImageType.EMBED) && (
             <ReVideo
               wrapperRef={wrapperRef}
               item={image}
@@ -802,8 +803,8 @@ const GridImage = ({
                 sizes: `${imageRequestSize}px`,
                 alt: image.alt,
                 loading: 'eager',
-                originalWidth: image.original.width,
-                originalHeight: image.original.height,
+                originalWidth: origW,
+                originalHeight: origH,
                 cropPosition: image.crop_position,
                 loadedEffect: loadedEffect,
                 style: {

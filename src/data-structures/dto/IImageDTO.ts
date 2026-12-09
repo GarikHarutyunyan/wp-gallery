@@ -16,6 +16,7 @@ export interface ICategoryDTO {
 export enum ImageType {
   IMAGE = 'image',
   VIDEO = 'video',
+  EMBED = 'embed',
 }
 
 export interface IImageDTO {

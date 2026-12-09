@@ -71,6 +71,7 @@
   position: relative;
 }
 
+.reacg-gallery .thumbnail-gallery__image-wrapper_contain img,
 .reacg-gallery .thumbnail-gallery__image-wrapper_contain video {
   object-fit: contain;
 }

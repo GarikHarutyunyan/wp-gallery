@@ -82,7 +82,7 @@ const BlogImage = ({
           loadedEffect={loadedEffect}
         />
       )}
-      {image.type === ImageType.VIDEO && (
+      {(image.type === ImageType.VIDEO || image.type === ImageType.EMBED) && (
         <ReVideo
           wrapperRef={wrapperRef}
           item={image}

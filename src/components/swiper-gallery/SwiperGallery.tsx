@@ -327,7 +327,8 @@ const SwiperGallery: React.FC<ISwiperGalleryProps> = ({
       }}
     >
       {images?.map((image: IImageDTO, index) => {
-        const isVideo: boolean = image.type === ImageType.VIDEO;
+        const isVideo: boolean =
+          image.type === ImageType.VIDEO || image.type === ImageType.EMBED;
         const coverflowOriginalIndex = images.findIndex(
           (img) => img.id === image.id
         );

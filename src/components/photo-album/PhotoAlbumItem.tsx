@@ -583,7 +583,7 @@ const PhotoAlbumItem: React.FC<IPhotoAlbumItemProps> = ({
             }}
           />
         )}
-        {image.type === ImageType.VIDEO && (
+        {(image.type === ImageType.VIDEO || image.type === ImageType.EMBED) && (
           <ReVideo
             wrapperRef={wrapperRef}
             item={image}

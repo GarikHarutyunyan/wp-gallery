@@ -3,6 +3,7 @@ import {ActionButton} from 'core-components/action-button';
 import {
   ActionURLSource,
   IImageDTO,
+  ImageType,
   ILightboxSettings,
   LightboxImageAnimation,
   LightboxOpeningAnimation,
@@ -582,7 +583,10 @@ const VLightbox: React.FC<ILightboxProviderProps> = ({
             )}
           </>
         ) : undefined,
-        type: image.type,
+        type: image.type as any,
+        embedUrl: image.original.url,
+        embedWidth: image.original?.width || 1280,
+        embedHeight: image.original?.height || 720,
         sources: [
           {
             src: image.original.url,
@@ -599,7 +603,10 @@ const VLightbox: React.FC<ILightboxProviderProps> = ({
         alt: image.alt,
         srcSet: srcSet,
         cropPosition: image.crop_position || 'center center',
-        download: {url: image.original.url, filename: image.title},
+        download:
+          image.type === ImageType.EMBED
+            ? false
+            : {url: image.original.url, filename: image.title},
       };
     });
   }, [
@@ -917,7 +924,7 @@ const VLightbox: React.FC<ILightboxProviderProps> = ({
         index={activeIndex}
         close={handleClose}
         slideshow={{autoplay, delay: slideDuration > 700 ? slideDuration : 700}}
-        slides={slides}
+        slides={slides as any}
         controller={{closeOnBackdropClick: !drag, ref: controllerRef}}
         noScroll={{
           disabled: true,
@@ -939,6 +946,36 @@ const VLightbox: React.FC<ILightboxProviderProps> = ({
         }}
         render={{
           buttonSlideshow: isSlideshowAllowed ? undefined : () => null,
+          slide: ({slide}: any) => {
+            if (slide.type === ImageType.EMBED && slide.embedUrl) {
+              return (
+                <div
+                  className="reacg-lightbox-embed-wrapper"
+                  style={{
+                    width: '100%',
+                    maxWidth: 'min(90vw, 1120px)',
+                    aspectRatio: `${slide.embedWidth || 16} / ${
+                      slide.embedHeight || 9
+                    }`,
+                    maxHeight: '80vh',
+                  }}
+                >
+                  <iframe
+                    src={slide.embedUrl}
+                    title={slide.alt || slide.share?.title || 'Embedded video'}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      border: 0,
+                    }}
+                  />
+                </div>
+              );
+            }
+            return undefined;
+          },
           slideFooter: () => <WatermarkOverlay />,
           slideContainer: ({slide, children}: any) => (
             <div
