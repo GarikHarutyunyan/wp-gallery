@@ -11,6 +11,7 @@ import {
 } from 'data-structures';
 import {NumberControl, SelectControl} from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IBlogSettingsProps {
   settings: IBlogSettings;
@@ -40,7 +41,7 @@ const BlogSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
@@ -49,7 +50,7 @@ const BlogSettings = ({
                 <div style={{flexBasis: '80%'}}>
                   <NumberControl
                     id={'imageWidth'}
-                    name={'Image width'}
+                    name={__("Image width", 'regallery')}
                     value={imageWidth}
                     onChange={onInputValueChange}
                     min={0}
@@ -70,7 +71,7 @@ const BlogSettings = ({
                 <div style={{flexBasis: '80%'}}>
                   <NumberControl
                     id="imageHeight"
-                    name="Image height"
+                    name={__("Image height", 'regallery')}
                     value={imageHeight}
                     onChange={onInputValueChange}
                     min={0}
@@ -89,7 +90,7 @@ const BlogSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'imagePosition'}
-                name={'Image position'}
+                name={__("Image position", 'regallery')}
                 value={imagePosition}
                 options={BlogViewImagePositionOptions}
                 onChange={onInputValueChange}

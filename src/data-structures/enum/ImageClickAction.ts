@@ -1,4 +1,5 @@
 import {ISelectOption} from 'components/controls';
+import {__} from 'utils/i18n';
 
 export enum ImageClickAction {
   NONE = 'none',
@@ -7,7 +8,7 @@ export enum ImageClickAction {
 }
 
 export const ImageClickActionOptions: ISelectOption[] = [
-  {value: ImageClickAction.LIGHTBOX, title: 'Open Lightbox'},
-  {value: ImageClickAction.URL, title: 'Open Link'},
-  {value: ImageClickAction.NONE, title: 'None'},
+  {value: ImageClickAction.LIGHTBOX, title: __("Open Lightbox", 'regallery')},
+  {value: ImageClickAction.URL, title: __("Open Link", 'regallery')},
+  {value: ImageClickAction.NONE, title: __("None", 'regallery')},
 ];

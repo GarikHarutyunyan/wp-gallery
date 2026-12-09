@@ -22,6 +22,7 @@ import {useContext} from 'react';
 import {Filter} from '../Filter';
 import {ControlsSection} from './controls-section/ControlsSection';
 import {PaginationSection} from './pagination-section/PaginationSection';
+import {__} from 'utils/i18n';
 
 interface INavigationSettingsProps {
   settings: IGeneralSettings;
@@ -100,7 +101,7 @@ const NavigationSettings = ({
         />
       )}
       <Section
-        header={'Sorting and filtering'}
+        header={__("Sorting and filtering", 'regallery')}
         className="reacg-tab-section"
         body={
           <Box
@@ -116,7 +117,7 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'orderBy'}
-                  name={'Order by'}
+                  name={__("Order by", 'regallery')}
                   value={orderBy}
                   options={OrderByOptions}
                   pro={true}
@@ -130,7 +131,7 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'orderDirection'}
-                  name={'Order direction'}
+                  name={__("Order direction", 'regallery')}
                   value={orderDirection}
                   options={OrderDirectionOptions}
                   pro={true}
@@ -144,13 +145,12 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'showFrontendSorting'}
-                  name={'Enable sorting'}
+                  name={__("Enable sorting", 'regallery')}
                   value={showFrontendSorting || false}
                   onChange={onInputValueChange}
                   tooltip={
                     <p>
-                      Display a sorting dropdown control with the gallery so
-                      visitors can dynamically sort images.
+                      {__("Display a sorting dropdown control with the gallery so visitors can dynamically sort images.", 'regallery')}
                     </p>
                   }
                 />
@@ -162,7 +162,7 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'enableSearch'}
-                  name={'Enable search'}
+                  name={__("Enable search", 'regallery')}
                   value={enableSearch}
                   pro={true}
                   onChange={
@@ -172,9 +172,7 @@ const NavigationSettings = ({
                   }
                   tooltip={
                     <p>
-                      Activate a search field that allows users to find gallery
-                      items by matching keywords in the title, description, alt
-                      text, or caption.
+                      {__("Activate a search field that allows users to find gallery items by matching keywords in the title, description, alt text, or caption.", 'regallery')}
                     </p>
                   }
                 />
@@ -183,7 +181,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <TextControl
                     id={'searchPlaceholderText'}
-                    name={'Placeholder text'}
+                    name={__("Placeholder text", 'regallery')}
                     value={searchPlaceholderText}
                     placeholder={searchPlaceholder}
                     onChange={onInputValueChange}
@@ -197,13 +195,12 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'enableFiltering'}
-                  name={'Enable category'}
+                  name={__("Enable category", 'regallery')}
                   value={enableFiltering || false}
                   onChange={onInputValueChange}
                   tooltip={
                     <p>
-                      Display category filter buttons or a dropdown with the
-                      gallery so visitors can filter images by category.
+                      {__("Display category filter buttons or a dropdown with the gallery so visitors can filter images by category.", 'regallery')}
                     </p>
                   }
                 />
@@ -213,21 +210,21 @@ const NavigationSettings = ({
                   <Filter isLoading={isLoading}>
                     <SelectControl
                       id={'filterType'}
-                      name={'Filter type'}
+                      name={__("Filter type", 'regallery')}
                       value={filterType}
                       tooltip={
                         <p>
-                          Auto: Buttons on desktop and dropdown on mobile.
+                          {__("Auto: Buttons on desktop and dropdown on mobile.", 'regallery')}
                           <br />
-                          Buttons: Pill buttons always visible.
+                          {__("Buttons: Pill buttons always visible.", 'regallery')}
                           <br />
-                          Dropdown: Dropdown menu list.
+                          {__("Dropdown: Dropdown menu list.", 'regallery')}
                         </p>
                       }
                       options={[
-                        {value: 'auto', title: 'Auto'},
-                        {value: 'buttons', title: 'Buttons'},
-                        {value: 'dropdown', title: 'Dropdown'},
+                        {value: 'auto', title: __("Auto", 'regallery')},
+                        {value: 'buttons', title: __("Buttons", 'regallery')},
+                        {value: 'dropdown', title: __("Dropdown", 'regallery')},
                       ]}
                       onChange={onInputValueChange}
                     />
@@ -235,7 +232,7 @@ const NavigationSettings = ({
                   <Filter isLoading={isLoading}>
                     <SwitchControl
                       id={'filterShowAll'}
-                      name={'Show "All" button'}
+                      name={__("Show \"All\" button", 'regallery')}
                       value={filterShowAll !== false}
                       onChange={onInputValueChange}
                     />
@@ -244,7 +241,7 @@ const NavigationSettings = ({
                     <Filter isLoading={isLoading}>
                       <TextControl
                         id={'filterAllText'}
-                        name={'All button text'}
+                        name={__("All button text", 'regallery')}
                         value={filterAllText}
                         placeholder={allText || 'All'}
                         onChange={onInputValueChange}
@@ -254,7 +251,7 @@ const NavigationSettings = ({
                   <Filter isLoading={isLoading}>
                     <SwitchControl
                       id={'filterShowCount'}
-                      name={'Show item count'}
+                      name={__("Show item count", 'regallery')}
                       value={filterShowCount !== false}
                       onChange={onInputValueChange}
                     />
@@ -269,13 +266,13 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'filterAlignment'}
-                    name={'Alignment'}
+                    name={__("Alignment", 'regallery')}
                     value={filterAlignment}
                     options={[
-                      {value: 'left', title: 'Left'},
-                      {value: 'center', title: 'Center'},
-                      {value: 'right', title: 'Right'},
-                      {value: 'space-between', title: 'Space between'},
+                      {value: 'left', title: __("Left", 'regallery')},
+                      {value: 'center', title: __("Center", 'regallery')},
+                      {value: 'right', title: __("Right", 'regallery')},
+                      {value: 'space-between', title: __("Space between", 'regallery')},
                     ]}
                     onChange={onInputValueChange}
                   />
@@ -283,7 +280,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'filterActiveColor'}
-                    name={'Active background color'}
+                    name={__("Active background color", 'regallery')}
                     value={filterActiveColor}
                     onChange={onInputValueChange}
                   />
@@ -291,7 +288,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'filterActiveTextColor'}
-                    name={'Active text color'}
+                    name={__("Active text color", 'regallery')}
                     value={filterActiveTextColor}
                     onChange={onInputValueChange}
                   />
@@ -299,7 +296,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'filterInactiveColor'}
-                    name={'Inactive background color'}
+                    name={__("Inactive background color", 'regallery')}
                     value={filterInactiveColor}
                     onChange={onInputValueChange}
                   />
@@ -307,7 +304,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'filterInactiveTextColor'}
-                    name={'Inactive text color'}
+                    name={__("Inactive text color", 'regallery')}
                     value={filterInactiveTextColor}
                     onChange={onInputValueChange}
                   />
@@ -315,7 +312,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'filterBorderRadius'}
-                    name={'Corner radius (px)'}
+                    name={__("Corner radius (px)", 'regallery')}
                     value={filterBorderRadius}
                     onChange={onInputValueChange}
                     min={0}
@@ -325,7 +322,7 @@ const NavigationSettings = ({
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'filterFontSize'}
-                    name={'Font size (px)'}
+                    name={__("Font size (px)", 'regallery')}
                     value={filterFontSize}
                     onChange={onInputValueChange}
                     min={10}
@@ -340,7 +337,7 @@ const NavigationSettings = ({
               <Filter isLoading={isLoading}>
                 <TextControl
                   id={'noDataText'}
-                  name={'Empty gallery text'}
+                  name={__("Empty gallery text", 'regallery')}
                   value={noDataText}
                   placeholder={defaultNoDataText}
                   onChange={onInputValueChange}

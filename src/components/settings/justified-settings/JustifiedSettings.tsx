@@ -6,6 +6,7 @@ import {Section} from 'core-components/section';
 import {IJustifiedSettings} from 'data-structures';
 import {NumberControl, SliderControl} from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IJustifiedSettingsProps {
   settings: IJustifiedSettings;
@@ -29,14 +30,14 @@ const JustifiedSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'width'}
-                name="Width (%)"
+                name={__("Width (%)", 'regallery')}
                 min={10}
                 max={100}
                 value={width}
@@ -46,7 +47,7 @@ const JustifiedSettings = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'rowHeight'}
-                name={'Row height'}
+                name={__("Row height", 'regallery')}
                 value={rowHeight}
                 onChange={onInputValueChange}
                 min={0}

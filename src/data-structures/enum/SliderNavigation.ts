@@ -1,4 +1,5 @@
 import { ISelectOption } from 'components/controls/SelectControl';
+import {__} from 'utils/i18n';
 
 export enum SliderNavigation {
   ARROWS_AND_DOTS = 'arrowsAndDots',
@@ -8,8 +9,8 @@ export enum SliderNavigation {
 }
 
 export const SliderNavigationOptions: ISelectOption[] = [
-  {value: SliderNavigation.ARROWS_AND_DOTS, title: 'Arrows and Dots'},
-  {value: SliderNavigation.ARROWS, title: 'Arrows'},
-  {value: SliderNavigation.DOTS, title: 'Dots'},
-  {value: SliderNavigation.NONE, title: 'None'},
+  {value: SliderNavigation.ARROWS_AND_DOTS, title: __("Arrows and Dots", 'regallery')},
+  {value: SliderNavigation.ARROWS, title: __("Arrows", 'regallery')},
+  {value: SliderNavigation.DOTS, title: __("Dots", 'regallery')},
+  {value: SliderNavigation.NONE, title: __("None", 'regallery')},
 ];

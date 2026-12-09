@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum TitleAlignment {
   LEFT = 'left',
   CENTER = 'center',
@@ -5,7 +6,7 @@ export enum TitleAlignment {
 }
 
 export const TitleAlignmentOptions = [
-  {value: TitleAlignment.LEFT, title: 'Left'},
-  {value: TitleAlignment.CENTER, title: 'Center'},
-  {value: TitleAlignment.RIGHT, title: 'Right'},
+  {value: TitleAlignment.LEFT, title: __("Left", 'regallery')},
+  {value: TitleAlignment.CENTER, title: __("Center", 'regallery')},
+  {value: TitleAlignment.RIGHT, title: __("Right", 'regallery')},
 ];

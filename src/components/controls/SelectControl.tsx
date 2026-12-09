@@ -2,6 +2,7 @@ import {MenuItem, TextField} from '@mui/material';
 import {ProIcon} from 'components/alert-dialog/icons/ProIcon';
 import React, {CSSProperties, forwardRef, ReactNode} from 'react';
 import {LabelWithTooltip} from './LabelWithTooltip';
+import {__} from 'utils/i18n';
 
 interface ISelectOption {
   title: string;
@@ -61,7 +62,7 @@ const SelectControl: React.FC<ISelectControlProps> = forwardRef(
         (option) => option.value === selectedValue
       );
 
-      return <>{selectedOption?.title || ''}</>;
+      return <>{selectedOption?.title ? __(selectedOption.title) : ''}</>;
     };
 
     return (
@@ -96,7 +97,7 @@ const SelectControl: React.FC<ISelectControlProps> = forwardRef(
               value={value}
               disabled={isDisabled}
             >
-              {render?.(value) || title}
+              {render?.(value) || __(title)}
               {isPro && (
                 <ProIcon height={20} width={34} style={{marginLeft: 5}} />
               )}

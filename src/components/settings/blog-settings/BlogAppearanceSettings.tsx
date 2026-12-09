@@ -16,6 +16,7 @@ import {
   SwitchControl,
 } from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IBlogAppearanceSettingsProps {
   settings: IBlogSettings;
@@ -51,14 +52,14 @@ const BlogAppearanceSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Container'}
+        header={__("Container", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <ColorControl
                 id={'backgroundColor'}
-                name={'Background color'}
+                name={__("Background color", 'regallery')}
                 value={backgroundColor}
                 onChange={onInputValueChange}
               />
@@ -66,7 +67,7 @@ const BlogAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'containerPadding'}
-                name="Container padding (px)"
+                name={__("Container padding (px)", 'regallery')}
                 min={0}
                 max={100}
                 value={containerPadding}
@@ -77,14 +78,14 @@ const BlogAppearanceSettings = ({
         }
       />
       <Section
-        header={'Media'}
+        header={__("Media", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'spacing'}
-                name={'Spacing (px)'}
+                name={__("Spacing (px)", 'regallery')}
                 value={spacing}
                 min={0}
                 max={100}
@@ -94,7 +95,7 @@ const BlogAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'imageRadius'}
-                name="Radius (%)"
+                name={__("Radius (%)", 'regallery')}
                 min={0}
                 value={imageRadius}
                 max={50}
@@ -104,7 +105,7 @@ const BlogAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'hoverEffect'}
-                name={'Hover effect'}
+                name={__("Hover effect", 'regallery')}
                 value={hoverEffect}
                 options={HoverEffectOptions}
                 {...useHoverEffectHelper(hoverEffect)}
@@ -125,11 +126,10 @@ const BlogAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}
-                name={'Loaded effect'}
+                name={__("Loaded effect", 'regallery')}
                 tooltip={
                   <p>
-                    The animation effect used to display the media, once it has
-                    loaded.
+                    {__("The animation effect used to display the media, once it has loaded.", 'regallery')}
                   </p>
                 }
                 value={loadedEffect || 'none'}
@@ -142,12 +142,11 @@ const BlogAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'showVideoCover'}
-                name={'Show video cover'}
+                name={__("Show video cover", 'regallery')}
                 value={showVideoCover}
                 tooltip={
                   <p>
-                    Enable this to display the cover image for video items,
-                    otherwise the video will be shown.
+                    {__("Enable this to display the cover image for video items, otherwise the video will be shown.", 'regallery')}
                   </p>
                 }
                 onChange={onInputValueChange}

@@ -10,7 +10,8 @@ import {MasonryImage} from './images/MasonryImage';
 import {MosaicImage} from './images/MosaicImage';
 import {ScrollerImage} from './images/ScrollerImage';
 import {SlideshowImage} from './images/SlideshowImage';
-export const GalleryTypeOptions = [
+
+export const getGalleryTypeOptions = () => [
   {
     value: GalleryType.GRID,
     title: 'Grid',

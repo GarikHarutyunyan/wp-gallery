@@ -1,6 +1,7 @@
 import {MakedColorPicker} from 'core-components/color-picker/ColorPicker';
 import React, {ReactNode} from 'react';
 import {LabelWithTooltip} from './LabelWithTooltip';
+import {__} from 'utils/i18n';
 
 interface IColorControlProps {
   id?: string;
@@ -26,7 +27,7 @@ const ColorControl: React.FC<IColorControlProps> = ({
   return (
     <MakedColorPicker
       label={<LabelWithTooltip label={name} tooltip={tooltip} pro={pro} />}
-      placeholder="Transparent"
+      placeholder={__('Transparent', 'regallery')}
       variant="standard"
       margin="none"
       InputLabelProps={{

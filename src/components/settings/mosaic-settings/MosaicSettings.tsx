@@ -6,6 +6,7 @@ import {Section} from 'core-components/section';
 import {IMosaicSettings} from 'data-structures';
 import {NumberControl, SliderControl} from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IMosaicSettingsProps {
   settings: IMosaicSettings;
@@ -30,14 +31,14 @@ const MosaicSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'width'}
-                name="Width (%)"
+                name={__("Width (%)", 'regallery')}
                 min={10}
                 max={100}
                 value={width}
@@ -47,7 +48,7 @@ const MosaicSettings = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'columns'}
-                name={'Columns'}
+                name={__("Columns", 'regallery')}
                 value={columns}
                 min={1}
                 onChange={onInputValueChange}

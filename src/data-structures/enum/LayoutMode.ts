@@ -1,4 +1,5 @@
 import {ISelectOption} from 'components/controls/SelectControl';
+import {__} from 'utils/i18n';
 
 export enum LayoutMode {
   BOXED = 'boxed',
@@ -7,8 +8,8 @@ export enum LayoutMode {
 }
 
 export const LayoutModeOptions: ISelectOption[] = [
-  {value: LayoutMode.BOXED, title: 'Boxed'},
-  {value: LayoutMode.FULLWIDTH, title: 'Full width'},
-  {value: LayoutMode.FULLSCREEN, title: 'Full screen'},
+  {value: LayoutMode.BOXED, title: __("Boxed", 'regallery')},
+  {value: LayoutMode.FULLWIDTH, title: __("Full width", 'regallery')},
+  {value: LayoutMode.FULLSCREEN, title: __("Full screen", 'regallery')},
 ];
 

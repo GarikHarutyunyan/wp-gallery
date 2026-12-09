@@ -20,6 +20,7 @@ import {useContext, useMemo} from 'react';
 import {Utils} from 'utils';
 import {useSettings} from '../..';
 import {Filter} from '../../Filter';
+import {__} from 'utils/i18n';
 
 const getPaginationTypeOptions = (type: GalleryType) => {
   let options = PaginationTypeOptions;
@@ -187,14 +188,14 @@ const PaginationSection = ({
 
   return (
     <Section
-      header={'Pagination'}
+      header={__("Pagination", 'regallery')}
       className="reacg-tab-section"
       body={
         <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
           <Filter isLoading={isLoading}>
             <SelectControl
               id={'paginationType'}
-              name={'Type'}
+              name={__("Type", 'regallery')}
               value={paginationType}
               options={filteredPaginationTypeOptions}
               onChange={(inputValue: any) => {
@@ -215,15 +216,14 @@ const PaginationSection = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'showAllItems'}
-                name={'Show all items'}
+                name={__("Show all items", 'regallery')}
                 value={showAllItems}
                 onChange={(inputValue: any) => {
                   onPaginationTypeChange(inputValue, 'showAllItems');
                 }}
                 tooltip={
                   <p>
-                    When enabled, all items will be displayed at once. Disable
-                    this option to specify how many items should be shown.
+                    {__("When enabled, all items will be displayed at once. Disable this option to specify how many items should be shown.", 'regallery')}
                   </p>
                 }
               />
@@ -233,7 +233,7 @@ const PaginationSection = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'itemsPerPage'}
-                name={'Items per page'}
+                name={__("Items per page", 'regallery')}
                 defaultValue={itemsPerPage}
                 onChange={Utils.debounce(onInputValueChange)}
                 min={1}
@@ -257,7 +257,7 @@ const PaginationSection = ({
                       <Filter isLoading={isLoading}>
                         <ColorControl
                           id={'loadMoreButtonColor'}
-                          name="Button color"
+                          name={__("Button color", 'regallery')}
                           value={loadMoreButtonColor}
                           pro={true}
                           onChange={
@@ -277,7 +277,7 @@ const PaginationSection = ({
                       <Filter isLoading={isLoading}>
                         <ColorControl
                           id={'activeButtonColor'}
-                          name="Active button color"
+                          name={__("Active button color", 'regallery')}
                           value={activeButtonColor}
                           pro={true}
                           onChange={
@@ -295,7 +295,7 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <NumberControl
                       id={'paginationButtonBorderRadius'}
-                      name={'Button border radius'}
+                      name={__("Button border radius", 'regallery')}
                       value={paginationButtonBorderRadius}
                       unit={'px'}
                       max={50}
@@ -314,7 +314,7 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <NumberControl
                       id={'paginationButtonBorderSize'}
-                      name={'Button border size'}
+                      name={__("Button border size", 'regallery')}
                       value={paginationButtonBorderSize}
                       pro={true}
                       onChange={
@@ -331,7 +331,7 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <ColorControl
                       id={'paginationButtonBorderColor'}
-                      name={'Button border color'}
+                      name={__("Button border color", 'regallery')}
                       value={paginationButtonBorderColor}
                       pro={true}
                       onChange={
@@ -350,7 +350,7 @@ const PaginationSection = ({
                       <Filter isLoading={isLoading}>
                         <ColorControl
                           id={'inactiveButtonColor'}
-                          name="Inactive button color"
+                          name={__("Inactive button color", 'regallery')}
                           value={inactiveButtonColor}
                           pro={true}
                           onChange={
@@ -368,7 +368,7 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <ColorControl
                       id={'paginationTextColor'}
-                      name="Button text color"
+                      name={__("Button text color", 'regallery')}
                       value={paginationTextColor}
                       pro={true}
                       onChange={
@@ -382,7 +382,7 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <NumberControl
                       id={'paginationButtonTextSize'}
-                      name={'Button text size'}
+                      name={__("Button text size", 'regallery')}
                       value={paginationButtonTextSize}
                       unit={'rem'}
                       max={3}
@@ -401,7 +401,7 @@ const PaginationSection = ({
                       <Filter isLoading={isLoading}>
                         <TextControl
                           id={'loadMoreButtonText'}
-                          name="Button text"
+                          name={__("Button text", 'regallery')}
                           placeholder={loadMoreText?.toUpperCase()}
                           value={loadMoreButtonText}
                           onChange={onInputValueChange}
@@ -412,11 +412,10 @@ const PaginationSection = ({
                   <Filter isLoading={isLoading}>
                     <TextControl
                       id={'paginationButtonClass'}
-                      name="Button CSS class"
+                      name={__("Button CSS class", 'regallery')}
                       tooltip={
                         <p>
-                          Multiple CSS class names should be separated with
-                          spaces.
+                          {__("Multiple CSS class names should be separated with spaces.", 'regallery')}
                         </p>
                       }
                       value={paginationButtonClass}

@@ -31,6 +31,7 @@ import {
 } from '../controls';
 import { Filter } from './Filter';
 import { useSettings } from './useSettings';
+import {__} from 'utils/i18n';
 
 interface TextAndMetadataSettingsProps {
   isLoading: boolean;
@@ -244,19 +245,18 @@ export const TextAndMetadataSettings: React.FC<
 
   const renderTitleControls = () => (
     <Section
-      header={'Title'}
+      header={__("Title", 'regallery')}
       className="reacg-tab-section"
       body={
         <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
           <Filter isLoading={isLoading}>
             <SwitchControl
               id={'showTitle'}
-              name={'Show title'}
+              name={__("Show title", 'regallery')}
               value={value.showTitle}
               tooltip={
                 <p>
-                  The Title must be set by editing each image from "Media"
-                  section.
+                  {__("The Title must be set by editing each image from \"Media\" section.", 'regallery')}
                 </p>
               }
               onChange={onInputValueChange}
@@ -266,7 +266,7 @@ export const TextAndMetadataSettings: React.FC<
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'titleSource'}
-                name={'Source'}
+                name={__("Source", 'regallery')}
                 value={value.titleSource}
                 options={TitleSourceOptions}
                 onChange={(inputValue: any) => {
@@ -296,7 +296,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'titleVisibility'}
-                    name={'Visibility'}
+                    name={__("Visibility", 'regallery')}
                     value={value.titleVisibility}
                     options={TitleVisibilityOptions}
                     onChange={onInputValueChange}
@@ -308,7 +308,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'titlePosition'}
-                    name={'Position'}
+                    name={__("Position", 'regallery')}
                     value={value.titlePosition}
                     options={thumbnailTitlePositionOptions}
                     onChange={onInputValueChange}
@@ -323,7 +323,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'titleFontSize'}
-                  name={'Font size'}
+                  name={__("Font size", 'regallery')}
                   value={value.titleFontSize}
                   onChange={onInputValueChange}
                   unit={fontUnit}
@@ -335,7 +335,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'titleColor'}
-                    name={'Color'}
+                    name={__("Color", 'regallery')}
                     value={value.titleColor}
                     onChange={onInputValueChange}
                   />
@@ -345,7 +345,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'titleMaxRowsCount'}
-                    name={'Max rows count'}
+                    name={__("Max rows count", 'regallery')}
                     value={value.titleMaxRowsCount}
                     pro={true}
                     onChange={
@@ -366,20 +366,19 @@ export const TextAndMetadataSettings: React.FC<
 
   const renderCaptionControls = () => (
     <Section
-      header={'Caption'}
+      header={__("Caption", 'regallery')}
       className="reacg-tab-section"
       body={
         <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
           <Filter isLoading={isLoading}>
             <SwitchControl
               id={'showCaption'}
-              name={'Show caption'}
+              name={__("Show caption", 'regallery')}
               value={value.showCaption}
               pro={true}
               tooltip={
                 <p>
-                  The Caption must be set by editing each image from "Media"
-                  section.
+                  {__("The Caption must be set by editing each image from \"Media\" section.", 'regallery')}
                 </p>
               }
               onChange={
@@ -393,7 +392,7 @@ export const TextAndMetadataSettings: React.FC<
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'captionSource'}
-                name={'Source'}
+                name={__("Source", 'regallery')}
                 value={value.captionSource}
                 options={CaptionSourceOptions}
                 onChange={(inputValue: any) => {
@@ -423,7 +422,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'captionVisibility'}
-                    name={'Visibility'}
+                    name={__("Visibility", 'regallery')}
                     value={value.captionVisibility}
                     options={TitleVisibilityOptions}
                     onChange={onInputValueChange}
@@ -435,7 +434,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'captionPosition'}
-                    name={'Position'}
+                    name={__("Position", 'regallery')}
                     value={value.captionPosition}
                     options={thumbnailCaptionPositionOptions}
                     onChange={onInputValueChange}
@@ -450,7 +449,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'captionFontSize'}
-                  name={'Font size'}
+                  name={__("Font size", 'regallery')}
                   value={value.captionFontSize}
                   onChange={onInputValueChange}
                   unit={fontUnit}
@@ -462,7 +461,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'captionFontColor'}
-                    name={'Color'}
+                    name={__("Color", 'regallery')}
                     value={value.captionFontColor}
                     onChange={onInputValueChange}
                   />
@@ -471,7 +470,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'captionColor'}
-                    name={'Color'}
+                    name={__("Color", 'regallery')}
                     value={value.captionColor}
                     onChange={onInputValueChange}
                   />
@@ -481,7 +480,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'captionMaxRowsCount'}
-                    name={'Max rows count'}
+                    name={__("Max rows count", 'regallery')}
                     value={value.captionMaxRowsCount}
                     pro={true}
                     onChange={
@@ -502,20 +501,19 @@ export const TextAndMetadataSettings: React.FC<
 
   const renderDescriptionControls = () => (
     <Section
-      header={'Description'}
+      header={__("Description", 'regallery')}
       className="reacg-tab-section"
       body={
         <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
           <Filter isLoading={isLoading}>
             <SwitchControl
               id={'showDescription'}
-              name={'Show description'}
+              name={__("Show description", 'regallery')}
               value={value.showDescription}
               pro={true}
               tooltip={
                 <p>
-                  The Description must be set by editing each image from "Media"
-                  section.
+                  {__("The Description must be set by editing each image from \"Media\" section.", 'regallery')}
                 </p>
               }
               onChange={
@@ -529,7 +527,7 @@ export const TextAndMetadataSettings: React.FC<
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'descriptionSource'}
-                name={'Source'}
+                name={__("Source", 'regallery')}
                 value={value.descriptionSource}
                 options={DescriptionSourceOptions}
                 onChange={(inputValue: any) => {
@@ -559,7 +557,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'descriptionPosition'}
-                    name={'Position'}
+                    name={__("Position", 'regallery')}
                     value={value.descriptionPosition}
                     options={
                       usesLightboxTextLayout
@@ -573,7 +571,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'descriptionFontSize'}
-                  name={'Font size'}
+                  name={__("Font size", 'regallery')}
                   value={value.descriptionFontSize}
                   onChange={onInputValueChange}
                   unit={fontUnit}
@@ -585,7 +583,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'descriptionFontColor'}
-                    name={'Color'}
+                    name={__("Color", 'regallery')}
                     value={value.descriptionFontColor}
                     onChange={onInputValueChange}
                   />
@@ -594,7 +592,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'descriptionColor'}
-                    name={'Color'}
+                    name={__("Color", 'regallery')}
                     value={value.descriptionColor}
                     onChange={onInputValueChange}
                   />
@@ -604,7 +602,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'descriptionMaxRowsCount'}
-                    name={'Max rows count'}
+                    name={__("Max rows count", 'regallery')}
                     value={value.descriptionMaxRowsCount}
                     onChange={onInputValueChange}
                     min={1}
@@ -620,14 +618,14 @@ export const TextAndMetadataSettings: React.FC<
 
   const renderButtonControls = () => (
     <Section
-      header={'Button'}
+      header={__("Button", 'regallery')}
       className="reacg-tab-section"
       body={
         <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
           <Filter isLoading={isLoading}>
             <SwitchControl
               id={'showButton'}
-              name={'Show button'}
+              name={__("Show button", 'regallery')}
               pro={true}
               value={value.showButton}
               onChange={
@@ -642,7 +640,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'buttonUrlSource'}
-                  name={'URL source'}
+                  name={__("URL source", 'regallery')}
                   value={value.buttonUrlSource}
                   options={ActionURLSourceOptions}
                   onChange={onInputValueChange}
@@ -651,7 +649,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'openInNewTab'}
-                  name={'Open in new tab'}
+                  name={__("Open in new tab", 'regallery')}
                   value={value.openInNewTab}
                   onChange={onInputValueChange}
                 />
@@ -670,7 +668,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'buttonVisibility'}
-                    name={'Visibility'}
+                    name={__("Visibility", 'regallery')}
                     value={value.buttonVisibility}
                     options={TitleVisibilityOptions}
                     onChange={onInputValueChange}
@@ -682,7 +680,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'buttonPosition'}
-                    name={'Position'}
+                    name={__("Position", 'regallery')}
                     value={value.buttonPosition}
                     options={thumbnailButtonPositionOptions}
                     onChange={onInputValueChange}
@@ -697,7 +695,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'buttonFontSize'}
-                  name={'Font size'}
+                  name={__("Font size", 'regallery')}
                   value={value.buttonFontSize}
                   onChange={onInputValueChange}
                   unit={fontUnit}
@@ -709,7 +707,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'buttonTextColor'}
-                    name={'Text color'}
+                    name={__("Text color", 'regallery')}
                     value={value.buttonTextColor}
                     onChange={onInputValueChange}
                   />
@@ -719,7 +717,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'buttonAlignment'}
-                    name={'Alignment'}
+                    name={__("Alignment", 'regallery')}
                     value={value.buttonAlignment}
                     options={TitleAlignmentOptions}
                     onChange={onInputValueChange}
@@ -730,7 +728,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'buttonColor'}
-                    name={'Button color'}
+                    name={__("Button color", 'regallery')}
                     value={value.buttonColor}
                     onChange={onInputValueChange}
                   />
@@ -740,7 +738,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <TextControl
                     id={'buttonText'}
-                    name={'Button text'}
+                    name={__("Button text", 'regallery')}
                     value={value.buttonText}
                     placeholder={(window as any).reacg_global?.text?.view_more}
                     onChange={onInputValueChange}
@@ -751,7 +749,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'buttonBorderSize'}
-                    name={'Border'}
+                    name={__("Border", 'regallery')}
                     value={value.buttonBorderSize}
                     onChange={onInputValueChange}
                     min={0}
@@ -763,7 +761,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'buttonBorderColor'}
-                    name={'Border color'}
+                    name={__("Border color", 'regallery')}
                     value={value.buttonBorderColor}
                     onChange={onInputValueChange}
                   />
@@ -773,7 +771,7 @@ export const TextAndMetadataSettings: React.FC<
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'buttonBorderRadius'}
-                    name={'Border radius'}
+                    name={__("Border radius", 'regallery')}
                     value={value.buttonBorderRadius}
                     onChange={onInputValueChange}
                     min={0}
@@ -801,7 +799,7 @@ export const TextAndMetadataSettings: React.FC<
 
     return (
       <Section
-        header={'Typography'}
+        header={__("Typography", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
@@ -809,7 +807,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'titleAlignment'}
-                  name={'Alignment'}
+                  name={__("Alignment", 'regallery')}
                   value={value.titleAlignment}
                   options={TitleAlignmentOptions}
                   onChange={onInputValueChange}
@@ -820,7 +818,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <FontControl
                   id={'titleFontFamily'}
-                  name={'Font family'}
+                  name={__("Font family", 'regallery')}
                   value={value.titleFontFamily}
                   onChange={onInputValueChange}
                 />
@@ -830,7 +828,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'textPosition'}
-                  name={'Position'}
+                  name={__("Position", 'regallery')}
                   value={value.textPosition}
                   options={LightboxTextPositionOptions}
                   onChange={onInputValueChange}
@@ -841,12 +839,11 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'isTextFullWidth'}
-                  name={'Content full width'}
+                  name={__("Content full width", 'regallery')}
                   value={value?.isTextFullWidth ?? true}
                   tooltip={
                     <p>
-                      Stretch captions across the full width or match the
-                      width of the active image.
+                      {__("Stretch captions across the full width or match the width of the active image.", 'regallery')}
                     </p>
                   }
                   onChange={onInputValueChange}
@@ -857,7 +854,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <FontControl
                   id={'textFontFamily'}
-                  name={'Font family'}
+                  name={__("Font family", 'regallery')}
                   value={value.textFontFamily}
                   onChange={onInputValueChange}
                 />
@@ -867,7 +864,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'textVerticalAlignment'}
-                  name={'Vertical alignment'}
+                  name={__("Vertical alignment", 'regallery')}
                   value={value.textVerticalAlignment}
                   options={TextsAlignmentOptions}
                   onChange={onInputValueChange}
@@ -878,7 +875,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'textHorizontalSpacing'}
-                  name={'Horizontal spacing'}
+                  name={__("Horizontal spacing", 'regallery')}
                   value={value.textHorizontalSpacing}
                   onChange={onInputValueChange}
                   min={0}
@@ -890,7 +887,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'textVerticalSpacing'}
-                  name={'Vertical spacing'}
+                  name={__("Vertical spacing", 'regallery')}
                   value={value.textVerticalSpacing}
                   onChange={onInputValueChange}
                   min={0}
@@ -902,7 +899,7 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'textColor'}
-                  name={'Color'}
+                  name={__("Color", 'regallery')}
                   value={value.textColor}
                   onChange={onInputValueChange}
                 />
@@ -912,12 +909,12 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'textBackground'}
-                  name={'Text background'}
+                  name={__("Text background", 'regallery')}
                   value={value.textBackground}
                   onChange={onInputValueChange}
                   tooltip={
                     <p>
-                      Set a background color for text displayed on the image.
+                      {__("Set a background color for text displayed on the image.", 'regallery')}
                     </p>
                   }
                 />
@@ -927,12 +924,12 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'overlayTextBackground'}
-                  name={'Overlay text background'}
+                  name={__("Overlay text background", 'regallery')}
                   value={value.overlayTextBackground}
                   onChange={onInputValueChange}
                   tooltip={
                     <p>
-                      Set a background color for text displayed on the image.
+                      {__("Set a background color for text displayed on the image.", 'regallery')}
                     </p>
                   }
                 />
@@ -942,12 +939,11 @@ export const TextAndMetadataSettings: React.FC<
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'invertTextColor'}
-                  name={'Invert color'}
+                  name={__("Invert color", 'regallery')}
                   pro={true}
                   tooltip={
                     <p>
-                      Enable this to invert the text color dynamically, ensuring
-                      it stays visible against any background.
+                      {__("Enable this to invert the text color dynamically, ensuring it stays visible against any background.", 'regallery')}
                     </p>
                   }
                   value={value.invertTextColor}

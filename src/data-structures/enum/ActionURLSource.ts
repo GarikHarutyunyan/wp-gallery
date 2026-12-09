@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum ActionURLSource {
   ACTIONURL = 'action_url',
   ITEMURL = 'item_url',
@@ -5,7 +6,7 @@ export enum ActionURLSource {
 }
 
 export const ActionURLSourceOptions = [
-  {value: ActionURLSource.ACTIONURL, title: 'Action URL'},
-  {value: ActionURLSource.ITEMURL, title: 'Item URL'},
-  {value: ActionURLSource.CHECKOUTURL, title: 'Add to Cart'},
+  {value: ActionURLSource.ACTIONURL, title: __("Action URL", 'regallery')},
+  {value: ActionURLSource.ITEMURL, title: __("Item URL", 'regallery')},
+  {value: ActionURLSource.CHECKOUTURL, title: __("Add to Cart", 'regallery')},
 ];

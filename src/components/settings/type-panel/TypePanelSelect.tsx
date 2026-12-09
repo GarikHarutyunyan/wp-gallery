@@ -4,7 +4,7 @@ import {ProIcon} from 'components/alert-dialog/icons/ProIcon';
 import {usePro} from 'contexts/ProContext';
 import {GalleryType} from 'data-structures';
 import React from 'react';
-import {GalleryTypeOptions} from './TypePanel.utils';
+import {getGalleryTypeOptions} from './TypePanel.utils';
 
 interface ITypePanelSelectProps {
   onChange: (type: GalleryType) => void;
@@ -19,7 +19,7 @@ const TypePanelSelect: React.FC<ITypePanelSelectProps> = ({
 
   const handleChange = (event: any) => {
     const nextValue = event.target.value as GalleryType;
-    const selectedOption = GalleryTypeOptions.find(
+    const selectedOption = getGalleryTypeOptions().find(
       ({value}) => value === nextValue
     );
 
@@ -44,7 +44,7 @@ const TypePanelSelect: React.FC<ITypePanelSelectProps> = ({
         value={activeValue}
         sx={{width: '100%', borderRadius: '6px'}}
       >
-        {GalleryTypeOptions.map(({value, title, image, isPro: requiresPro}) => {
+        {getGalleryTypeOptions().map(({value, title, image, isPro: requiresPro}) => {
           return (
             <MenuItem key={value} value={value}>
               <div className={'type-panel-select__body'}>

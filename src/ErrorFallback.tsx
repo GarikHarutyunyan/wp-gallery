@@ -1,4 +1,5 @@
 import {ReactElement, useEffect} from 'react';
+import {__} from 'utils/i18n';
 
 const ErrorFallback = ({error}: any): ReactElement | null => {
   useEffect(() => {
@@ -11,15 +12,16 @@ const ErrorFallback = ({error}: any): ReactElement | null => {
   return (
     <div role={'alert'}>
       <h2>
-        {
-          'Oops! Something went wrong. Just ping us, our support team is available 24/7 and happy to help. '
-        }
+        {__(
+          'Oops! Something went wrong. Just ping us, our support team is available 24/7 and happy to help.',
+          'regallery'
+        )}{' '}
         <a
           href={(window as any).reacg_global?.support_url || ''}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>{'Contact Us'}</strong>
+          <strong>{__('Contact Us', 'regallery')}</strong>
         </a>
       </h2>
       <h2 style={{color: 'red'}}>{`Error: ${error.message}`}</h2>

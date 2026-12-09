@@ -22,6 +22,7 @@ import {
   SwitchControl,
 } from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface ISlideshowSettingsProps {
   settings: ISlideshowSettings;
@@ -81,20 +82,20 @@ const SlideshowSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'layoutMode'}
-                name={'Layout mode'}
+                name={__("Layout mode", 'regallery')}
                 value={layoutMode}
                 options={LayoutModeOptions}
                 tooltip={
                   isGalleryEditPage ? (
                     <p>
-                      Full screen mode stretches across the full browser window width (100vw) on published pages. In this edit screen, it is scaled to fit the preview container.
+                      {__("Full screen mode stretches across the full browser window width (100vw) on published pages. In this edit screen, it is scaled to fit the preview container.", 'regallery')}
                     </p>
                   ) : undefined
                 }
@@ -105,7 +106,7 @@ const SlideshowSettings = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'width'}
-                  name={'Width'}
+                  name={__("Width", 'regallery')}
                   value={width}
                   onChange={onInputValueChange}
                   min={0}
@@ -116,15 +117,12 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'heightMode'}
-                name={'Height mode'}
+                name={__("Height mode", 'regallery')}
                 value={heightMode}
                 options={HeightModeOptions}
                 tooltip={
                   <p>
-                    Choose how the slider height is determined: Fixed
-                    (exact height in px), Auto height (adapts to active
-                    image proportions), Aspect ratio (keeps a consistent
-                    ratio), or Full screen (fills the browser window height).
+                    {__("Choose how the slider height is determined: Fixed (exact height in px), Auto height (adapts to active image proportions), Aspect ratio (keeps a consistent ratio), or Full screen (fills the browser window height).", 'regallery')}
                   </p>
                 }
                 onChange={onInputValueChange}
@@ -134,7 +132,7 @@ const SlideshowSettings = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'height'}
-                  name={'Height'}
+                  name={__("Height", 'regallery')}
                   value={height}
                   onChange={onInputValueChange}
                   min={0}
@@ -146,14 +144,12 @@ const SlideshowSettings = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'aspectRatio'}
-                  name={'Aspect ratio'}
+                  name={__("Aspect ratio", 'regallery')}
                   value={aspectRatio}
                   options={AspectRatioOptions}
                   tooltip={
                     <p>
-                      Set the proportional aspect ratio (e.g. 16:9
-                      widescreen, 4:3 landscape, or 1:1 square) for the
-                      slider container.
+                      {__("Set the proportional aspect ratio (e.g. 16:9 widescreen, 4:3 landscape, or 1:1 square) for the slider container.", 'regallery')}
                     </p>
                   }
                   onChange={onInputValueChange}
@@ -163,7 +159,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'isFullCoverImage'}
-                name={'Full cover image'}
+                name={__("Full cover image", 'regallery')}
                 value={isFullCoverImage ?? false}
                 pro={true}
                 onChange={
@@ -176,7 +172,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'canFullscreen'}
-                name={'Fullscreen button'}
+                name={__("Fullscreen button", 'regallery')}
                 value={canFullscreen}
                 pro={true}
                 onChange={
@@ -189,7 +185,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'canShare'}
-                name={'Share button'}
+                name={__("Share button", 'regallery')}
                 value={canShare}
                 pro={true}
                 onChange={
@@ -202,7 +198,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'canDownload'}
-                name={'Download button'}
+                name={__("Download button", 'regallery')}
                 value={canDownload}
                 pro={true}
                 onChange={
@@ -215,7 +211,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'canZoom'}
-                name={'Zoom button'}
+                name={__("Zoom button", 'regallery')}
                 value={canZoom}
                 pro={true}
                 onChange={
@@ -228,7 +224,7 @@ const SlideshowSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'showCounter'}
-                name={'Counter'}
+                name={__("Counter", 'regallery')}
                 pro={true}
                 value={showCounter}
                 onChange={
@@ -243,14 +239,14 @@ const SlideshowSettings = ({
         }
       />
       <Section
-        header={'Thumbnails'}
+        header={__("Thumbnails", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'thumbnailsPosition'}
-                name={'Position'}
+                name={__("Position", 'regallery')}
                 value={thumbnailsPosition}
                 options={LightboxThumbnailsPositionOptions}
                 pro={true}
@@ -266,7 +262,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'thumbnailBorder'}
-                    name="Border (px)"
+                    name={__("Border (px)", 'regallery')}
                     min={0}
                     max={20}
                     value={thumbnailBorder}
@@ -276,7 +272,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'thumbnailBorderColor'}
-                    name="Border color"
+                    name={__("Border color", 'regallery')}
                     value={thumbnailBorderColor}
                     onChange={onInputValueChange}
                   />
@@ -284,7 +280,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'thumbnailBorderRadius'}
-                    name="Border radius (%)"
+                    name={__("Border radius (%)", 'regallery')}
                     min={0}
                     value={thumbnailBorderRadius}
                     max={50}
@@ -294,7 +290,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'thumbnailWidth'}
-                    name={'Width'}
+                    name={__("Width", 'regallery')}
                     value={thumbnailWidth}
                     onChange={onInputValueChange}
                     min={0}
@@ -304,7 +300,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'thumbnailHeight'}
-                    name={'Height'}
+                    name={__("Height", 'regallery')}
                     value={thumbnailHeight}
                     onChange={onInputValueChange}
                     min={0}
@@ -314,7 +310,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'thumbnailGap'}
-                    name="Gap (px)"
+                    name={__("Gap (px)", 'regallery')}
                     min={0}
                     max={100}
                     value={thumbnailGap}
@@ -324,7 +320,7 @@ const SlideshowSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'thumbnailPadding'}
-                    name="Distance (px)"
+                    name={__("Distance (px)", 'regallery')}
                     min={0}
                     max={100}
                     value={thumbnailPadding}

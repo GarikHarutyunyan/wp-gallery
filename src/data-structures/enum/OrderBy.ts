@@ -1,4 +1,5 @@
 import {ISelectOption} from 'components/controls';
+import {__} from 'utils/i18n';
 
 export enum OrderBy {
   DEFAULT = 'default',
@@ -9,9 +10,9 @@ export enum OrderBy {
 }
 
 export const OrderByOptions: ISelectOption[] = [
-  {value: OrderBy.DEFAULT, title: 'Default'},
-  {value: OrderBy.TITLE, title: 'Title'},
-  {value: OrderBy.CAPTION, title: 'Caption'},
-  {value: OrderBy.DESCRIPTION, title: 'Description'},
-  {value: OrderBy.DATE, title: 'Date'},
+  {value: OrderBy.DEFAULT, title: __("Default", 'regallery')},
+  {value: OrderBy.TITLE, title: __("Title", 'regallery')},
+  {value: OrderBy.CAPTION, title: __("Caption", 'regallery')},
+  {value: OrderBy.DESCRIPTION, title: __("Description", 'regallery')},
+  {value: OrderBy.DATE, title: __("Date", 'regallery')},
 ];

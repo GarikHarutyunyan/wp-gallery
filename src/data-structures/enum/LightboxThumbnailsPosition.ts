@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum LightboxThumbnailsPosition {
   TOP = 'top',
   BOTTOM = 'bottom',
@@ -7,9 +8,9 @@ export enum LightboxThumbnailsPosition {
 }
 
 export const LightboxThumbnailsPositionOptions = [
-  {value: LightboxThumbnailsPosition.TOP, title: 'Top'},
-  {value: LightboxThumbnailsPosition.BOTTOM, title: 'Bottom'},
-  {value: LightboxThumbnailsPosition.START, title: 'Start'},
-  {value: LightboxThumbnailsPosition.END, title: 'End'},
-  {value: LightboxThumbnailsPosition.NONE, title: 'None'},
+  {value: LightboxThumbnailsPosition.TOP, title: __("Top", 'regallery')},
+  {value: LightboxThumbnailsPosition.BOTTOM, title: __("Bottom", 'regallery')},
+  {value: LightboxThumbnailsPosition.START, title: __("Start", 'regallery')},
+  {value: LightboxThumbnailsPosition.END, title: __("End", 'regallery')},
+  {value: LightboxThumbnailsPosition.NONE, title: __("None", 'regallery')},
 ];

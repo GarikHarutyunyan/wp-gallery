@@ -3,6 +3,7 @@ import Tooltip from '@mui/material/Tooltip';
 import {ProIcon} from 'components/alert-dialog/icons/ProIcon';
 import {Aligner} from 'core-components';
 import React, {ReactNode} from 'react';
+import {__} from 'utils/i18n';
 
 interface ILabelWithTooltipProps {
   label?: string;
@@ -16,16 +17,17 @@ export const LabelWithTooltip: React.FC<ILabelWithTooltipProps> = ({
   pro,
 }) => {
   if (!label) return null;
+  const translatedLabel = __(label);
   if (!tooltip)
     return (
       <>
-        {label}
+        {translatedLabel}
         {pro && <ProIcon style={{marginBottom: -5, marginLeft: 5}} />}
       </>
     );
   return (
     <Aligner gap={4}>
-      {label}
+      {translatedLabel}
       <Tooltip title={tooltip}>
         <InfoOutlinedIcon
           fontSize="small"

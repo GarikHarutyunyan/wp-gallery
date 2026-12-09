@@ -11,6 +11,7 @@ import {usePro} from 'contexts/ProContext';
 import {Section} from 'core-components/section/Section';
 import {IGeneralSettings, PositionOptions} from 'data-structures';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IProtectionSettingsProps {
   settings: IGeneralSettings;
@@ -45,14 +46,14 @@ const ProtectionSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Access Control'}
+        header={__("Access Control", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'enableRightClickProtection'}
-                name={'Right-Click Protection'}
+                name={__("Right-Click Protection", 'regallery')}
                 pro={true}
                 value={enableRightClickProtection}
                 onChange={
@@ -62,8 +63,7 @@ const ProtectionSettings = ({
                 }
                 tooltip={
                   <p>
-                    Disable right-click context menu on the gallery to prevent
-                    users from downloading or copying images.
+                    {__("Disable right-click context menu on the gallery to prevent users from downloading or copying images.", 'regallery')}
                   </p>
                 }
               />
@@ -72,19 +72,18 @@ const ProtectionSettings = ({
         }
       />
       <Section
-        header={'Watermark'}
+        header={__("Watermark", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'enableWatermark'}
-                name={'Enable'}
+                name={__("Enable", 'regallery')}
                 pro={true}
                 tooltip={
                   <p>
-                    Applies a non-destructive watermark overlay. The original
-                    image remains unchanged.
+                    {__("Applies a non-destructive watermark overlay. The original image remains unchanged.", 'regallery')}
                   </p>
                 }
                 value={enableWatermark}
@@ -100,11 +99,10 @@ const ProtectionSettings = ({
                 <Filter isLoading={isLoading}>
                   <TextControl
                     id={'watermarkImageURL'}
-                    name="Image URL"
+                    name={__("Image URL", 'regallery')}
                     tooltip={
                       <p>
-                        Provide the absolute URL of the image you would like to
-                        use as watermark.
+                        {__("Provide the absolute URL of the image you would like to use as watermark.", 'regallery')}
                       </p>
                     }
                     value={watermarkImageURL}
@@ -114,7 +112,7 @@ const ProtectionSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'watermarkTransparency'}
-                    name="Transparency (%)"
+                    name={__("Transparency (%)", 'regallery')}
                     min={0}
                     max={100}
                     value={watermarkTransparency}
@@ -124,7 +122,7 @@ const ProtectionSettings = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'watermarkSize'}
-                    name="Size (%)"
+                    name={__("Size (%)", 'regallery')}
                     min={0}
                     max={100}
                     value={watermarkSize}
@@ -134,8 +132,8 @@ const ProtectionSettings = ({
                 <Filter isLoading={isLoading}>
                   <PositionControl
                     id={'watermarkPosition'}
-                    name="Position"
-                    tooltip={<p>Choose where the watermark will be placed.</p>}
+                    name={__("Position", 'regallery')}
+                    tooltip={<p>{__("Choose where the watermark will be placed.", 'regallery')}</p>}
                     value={watermarkPosition}
                     options={PositionOptions}
                     onChange={onInputValueChange}

@@ -16,6 +16,7 @@ import {
 } from 'data-structures';
 import {Filter} from '../Filter';
 import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
+import {__} from 'utils/i18n';
 
 interface IScrollerAppearanceSettingsProps {
   settings: IScrollerSettings;
@@ -53,14 +54,14 @@ const ScrollerAppearanceSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Container'}
+        header={__("Container", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <ColorControl
                 id={'backgroundColor'}
-                name={'Background color'}
+                name={__("Background color", 'regallery')}
                 value={backgroundColor}
                 onChange={onInputValueChange}
               />
@@ -68,7 +69,7 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'containerPadding'}
-                name="Padding (px)"
+                name={__("Padding (px)", 'regallery')}
                 min={0}
                 max={100}
                 value={containerPadding}
@@ -79,14 +80,14 @@ const ScrollerAppearanceSettings = ({
         }
       />
       <Section
-        header={'Media'}
+        header={__("Media", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'gap'}
-                name={'Spacing (px)'}
+                name={__("Spacing (px)", 'regallery')}
                 value={gap}
                 min={0}
                 max={100}
@@ -96,7 +97,7 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'padding'}
-                name="Border (px)"
+                name={__("Border (px)", 'regallery')}
                 min={0}
                 max={100}
                 value={padding}
@@ -111,7 +112,7 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <ColorControl
                 id={'paddingColor'}
-                name="Border color"
+                name={__("Border color", 'regallery')}
                 value={paddingColor}
                 pro={true}
                 onChange={
@@ -126,7 +127,7 @@ const ScrollerAppearanceSettings = ({
                 id={'borderRadius'}
                 value={borderRadius}
                 onChange={onInputValueChange}
-                name="Border radius (px)"
+                name={__("Border radius (px)", 'regallery')}
                 min={0}
                 max={50}
               />
@@ -134,7 +135,7 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'hoverEffect'}
-                name={'Hover effect'}
+                name={__("Hover effect", 'regallery')}
                 value={hoverEffect}
                 options={HoverEffectOptions}
                 {...useHoverEffectHelper(hoverEffect)}
@@ -155,11 +156,10 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'loadedEffect'}
-                name={'Loaded effect'}
+                name={__("Loaded effect", 'regallery')}
                 tooltip={
                   <p>
-                    The animation effect used to display the media, once it has
-                    loaded.
+                    {__("The animation effect used to display the media, once it has loaded.", 'regallery')}
                   </p>
                 }
                 value={loadedEffect || 'none'}
@@ -172,10 +172,10 @@ const ScrollerAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'showVideoCover'}
-                name={'Show video cover'}
+                name={__("Show video cover", 'regallery')}
                 value={showVideoCover}
                 onChange={onInputValueChange}
-                tooltip={<p>Shows poster image with play icon for videos.</p>}
+                tooltip={<p>{__("Shows poster image with play icon for videos.", 'regallery')}</p>}
               />
             </Filter>
           </Grid>

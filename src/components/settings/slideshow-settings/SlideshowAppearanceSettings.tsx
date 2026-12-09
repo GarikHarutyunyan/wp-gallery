@@ -10,6 +10,7 @@ import {
 } from 'data-structures';
 import {ColorControl, SelectControl, SliderControl} from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface ISlideshowAppearanceSettingsProps {
   settings: ISlideshowSettings;
@@ -37,14 +38,14 @@ const SlideshowAppearanceSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Container'}
+        header={__("Container", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'imageAnimation'}
-                name={'Animation'}
+                name={__("Animation", 'regallery')}
                 pro={true}
                 value={imageAnimation}
                 options={LightboxImageAnimationOptions.filter(
@@ -60,7 +61,7 @@ const SlideshowAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'padding'}
-                name="Padding (px)"
+                name={__("Padding (px)", 'regallery')}
                 min={0}
                 max={300}
                 value={padding}
@@ -70,7 +71,7 @@ const SlideshowAppearanceSettings = ({
             <Filter isLoading={isLoading}>
               <ColorControl
                 id={'backgroundColor'}
-                name="Background color"
+                name={__("Background color", 'regallery')}
                 value={backgroundColor}
                 onChange={onInputValueChange}
               />

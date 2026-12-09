@@ -6,6 +6,7 @@ import {useTemplates} from 'contexts';
 import {Section} from 'core-components/section';
 import {IScrollerSettings} from 'data-structures';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IScrollerSettingsProps {
   settings: IScrollerSettings;
@@ -30,7 +31,7 @@ const ScrollerSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
@@ -44,12 +45,12 @@ const ScrollerSettings = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'width'}
-                  name={'Width (px)'}
+                  name={__("Width (px)", 'regallery')}
                   value={width}
                   onChange={onInputValueChange}
                   tooltip={
                     <p>
-                      Sets the maximum media width used by the scroller layout.
+                      {__("Sets the maximum media width used by the scroller layout.", 'regallery')}
                     </p>
                   }
                 />
@@ -57,18 +58,18 @@ const ScrollerSettings = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'height'}
-                  name={'Height (px)'}
+                  name={__("Height (px)", 'regallery')}
                   value={height}
                   onChange={onInputValueChange}
                   tooltip={
-                    <p>Sets the maximum row height for scroller items.</p>
+                    <p>{__("Sets the maximum row height for scroller items.", 'regallery')}</p>
                   }
                 />
               </Filter>
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'rowCount'}
-                  name={'Rows'}
+                  name={__("Rows", 'regallery')}
                   value={rowCount}
                   onChange={onInputValueChange}
                   min={1}
@@ -76,8 +77,7 @@ const ScrollerSettings = ({
                   step={1}
                   tooltip={
                     <p>
-                      Available images are automatically divided between rows,
-                      and adjacent rows scroll in opposite directions.
+                      {__("Available images are automatically divided between rows, and adjacent rows scroll in opposite directions.", 'regallery')}
                     </p>
                   }
                 />
@@ -93,7 +93,7 @@ const ScrollerSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'equalWidth'}
-                  name={'Equal width'}
+                  name={__("Equal width", 'regallery')}
                   value={equalWidth}
                   onChange={onInputValueChange}
                 />
@@ -101,7 +101,7 @@ const ScrollerSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'equalHeight'}
-                  name={'Equal height'}
+                  name={__("Equal height", 'regallery')}
                   value={equalHeight}
                   onChange={onInputValueChange}
                 />

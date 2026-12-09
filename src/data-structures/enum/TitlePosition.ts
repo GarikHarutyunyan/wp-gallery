@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum TitlePosition {
   TOP = 'top',
   CENTER = 'center',
@@ -13,15 +14,15 @@ export enum ThumbnailTitlePosition {
 }
 
 export const TitlePositionOptions = [
-  {value: TitlePosition.TOP, title: 'Top'},
-  {value: TitlePosition.CENTER, title: 'Center'},
-  {value: TitlePosition.BOTTOM, title: 'Bottom'},
+  {value: TitlePosition.TOP, title: __("Top", 'regallery')},
+  {value: TitlePosition.CENTER, title: __("Center", 'regallery')},
+  {value: TitlePosition.BOTTOM, title: __("Bottom", 'regallery')},
 ];
 
 export const ThumbnailTitlePositionOptions = [
-  {value: ThumbnailTitlePosition.ABOVE, title: 'Above'},
-  {value: ThumbnailTitlePosition.TOP, title: 'Top'},
-  {value: ThumbnailTitlePosition.CENTER, title: 'Center'},
-  {value: ThumbnailTitlePosition.BOTTOM, title: 'Bottom'},
-  {value: ThumbnailTitlePosition.BELOW, title: 'Below'},
+  {value: ThumbnailTitlePosition.ABOVE, title: __("Above", 'regallery')},
+  {value: ThumbnailTitlePosition.TOP, title: __("Top", 'regallery')},
+  {value: ThumbnailTitlePosition.CENTER, title: __("Center", 'regallery')},
+  {value: ThumbnailTitlePosition.BOTTOM, title: __("Bottom", 'regallery')},
+  {value: ThumbnailTitlePosition.BELOW, title: __("Below", 'regallery')},
 ];

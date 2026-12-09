@@ -18,6 +18,7 @@ import {
 import {ReactElement, useMemo} from 'react';
 import {useSettings} from '../..';
 import {Filter} from '../../Filter';
+import {__} from 'utils/i18n';
 
 interface IControlsSectionProps {
   onProFeatureClick: (utmMedium: string) => void;
@@ -124,14 +125,14 @@ const ControlsSection = ({
 
     return (
       <Section
-        header={'Controls'}
+        header={__("Controls", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'isSlideshowAllowed'}
-                name={'Show Play / Pause button'}
+                name={__("Show Play / Pause button", 'regallery')}
                 value={isSlideshowAllowed}
                 onChange={onSliderNavigationChange}
               />
@@ -139,7 +140,7 @@ const ControlsSection = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'autoplay'}
-                name={'Autoplay'}
+                name={__("Autoplay", 'regallery')}
                 value={autoplay}
                 onChange={onSliderNavigationChange}
               />
@@ -148,7 +149,7 @@ const ControlsSection = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'slideDuration'}
-                  name={'Autoplay speed'}
+                  name={__("Autoplay speed", 'regallery')}
                   value={slideDuration}
                   onChange={onSliderNavigationChange}
                   min={700}
@@ -159,7 +160,7 @@ const ControlsSection = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'isInfinite'}
-                name={'Loop'}
+                name={__("Loop", 'regallery')}
                 value={isInfinite}
                 pro={true}
                 onChange={
@@ -200,14 +201,14 @@ const ControlsSection = ({
 
     return (
       <Section
-        header={'Controls'}
+        header={__("Controls", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'playAndPauseAllowed'}
-                name={'Show Play / Pause button'}
+                name={__("Show Play / Pause button", 'regallery')}
                 value={playAndPauseAllowed}
                 pro={true}
                 onChange={
@@ -220,7 +221,7 @@ const ControlsSection = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'autoplay'}
-                name={'Autoplay'}
+                name={__("Autoplay", 'regallery')}
                 value={autoplay}
                 onChange={onSliderNavigationChange}
               />
@@ -229,7 +230,7 @@ const ControlsSection = ({
               <Filter isLoading={isLoading}>
                 <NumberControl
                   id={'slideDuration'}
-                  name={'Autoplay speed'}
+                  name={__("Autoplay speed", 'regallery')}
                   value={slideDuration}
                   onChange={onSliderNavigationChange}
                   min={2000}
@@ -241,7 +242,7 @@ const ControlsSection = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'isInfinite'}
-                  name={'Loop'}
+                  name={__("Loop", 'regallery')}
                   value={isInfinite}
                   pro={true}
                   onChange={
@@ -256,7 +257,7 @@ const ControlsSection = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'showVideoControls'}
-                  name={'Show video controls'}
+                  name={__("Show video controls", 'regallery')}
                   value={showVideoControls}
                   pro={true}
                   onChange={
@@ -277,7 +278,7 @@ const ControlsSection = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'navigation'}
-                  name={'Navigation type'}
+                  name={__("Navigation type", 'regallery')}
                   value={sliderNavigation}
                   options={SliderNavigationOptions}
                   onChange={onSliderNavigationChange}
@@ -296,7 +297,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'arrowsSize'}
-                    name="Arrows size (px)"
+                    name={__("Arrows size (px)", 'regallery')}
                     min={0}
                     max={100}
                     value={arrowsSize}
@@ -311,7 +312,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'arrowsColor'}
-                    name={'Arrows color'}
+                    name={__("Arrows color", 'regallery')}
                     value={arrowsColor}
                     pro={true}
                     onChange={
@@ -335,7 +336,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'dotsPosition'}
-                    name={'Dots position'}
+                    name={__("Dots position", 'regallery')}
                     value={dotsPosition}
                     options={SliderNavigationPositionOptions}
                     onChange={onSliderNavigationChange}
@@ -344,7 +345,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'dotsSize'}
-                    name="Dots size (px)"
+                    name={__("Dots size (px)", 'regallery')}
                     min={0}
                     max={100}
                     value={dotsSize}
@@ -359,7 +360,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <SliderControl
                     id={'dotsGap'}
-                    name="Dots gap (px)"
+                    name={__("Dots gap (px)", 'regallery')}
                     min={0}
                     max={50}
                     value={dotsGap}
@@ -374,7 +375,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'activeDotColor'}
-                    name={'Active dot color'}
+                    name={__("Active dot color", 'regallery')}
                     value={activeDotColor}
                     pro={true}
                     onChange={
@@ -387,7 +388,7 @@ const ControlsSection = ({
                 <Filter isLoading={isLoading}>
                   <ColorControl
                     id={'inactiveDotsColor'}
-                    name={'Inactive dots color'}
+                    name={__("Inactive dots color", 'regallery')}
                     value={inactiveDotsColor}
                     pro={true}
                     onChange={
@@ -411,22 +412,20 @@ const ControlsSection = ({
 
     return (
       <Section
-        header={'Controls'}
+        header={__("Controls", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'scrollDirection'}
-                name={'Scroll direction'}
+                name={__("Scroll direction", 'regallery')}
                 value={scrollDirection}
                 options={ScrollerDirectionOptions}
                 onChange={onSliderNavigationChange}
                 tooltip={
                   <p>
-                    Set the scrolling direction of the first row. Each
-                    additional row automatically moves in the opposite direction
-                    of the previous row.
+                    {__("Set the scrolling direction of the first row. Each additional row automatically moves in the opposite direction of the previous row.", 'regallery')}
                   </p>
                 }
               />
@@ -434,7 +433,7 @@ const ControlsSection = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'animationSpeed'}
-                name={'Scroll speed'}
+                name={__("Scroll speed", 'regallery')}
                 value={animationSpeed}
                 onChange={onSliderNavigationChange}
                 min={0}
@@ -445,7 +444,7 @@ const ControlsSection = ({
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'pauseOnHover'}
-                name={'Pause on hover'}
+                name={__("Pause on hover", 'regallery')}
                 value={pauseOnHover}
                 onChange={onSliderNavigationChange}
               />

@@ -31,6 +31,7 @@ import {ProIcon} from '../alert-dialog/icons/ProIcon';
 import {FeatureHighlighter} from './feature-highlighter/FeatureHighlighter';
 import './template-select.css';
 import {useSettings} from './useSettings';
+import {__} from 'utils/i18n';
 
 const storageValue: string | null = localStorage.getItem(
   'reacg-highlight-templates-select'
@@ -393,7 +394,7 @@ const TemplatesSelect: React.FC = () => {
         <div className={'reacg-template-card__actions'}>
           <div className={'reacg-template-card__primary-actions'}>
             <Tooltip
-              title="Importing this template adds the layout only. Demo images won’t be imported. Add your own images to see the gallery."
+              title={__("Importing this template adds the layout only. Demo images won’t be imported. Add your own images to see the gallery.", 'regallery')}
               placement="top"
               arrow
               enterDelay={500}
@@ -419,7 +420,7 @@ const TemplatesSelect: React.FC = () => {
             </Tooltip>
             {canImportWithImages ? (
               <Tooltip
-                title="Import this template along with its demo images into your gallery."
+                title={__("Import this template along with its demo images into your gallery.", 'regallery')}
                 placement="top"
                 arrow
                 enterDelay={500}
@@ -453,7 +454,7 @@ const TemplatesSelect: React.FC = () => {
             <div className={'reacg-template-card__secondary-actions'}>
               {youtube_link ? (
                 <Tooltip
-                  title="View Video"
+                  title={__("View Video", 'regallery')}
                   placement="top"
                   arrow
                   enterDelay={500}
@@ -470,7 +471,7 @@ const TemplatesSelect: React.FC = () => {
               ) : null}
               {preview_url ? (
                 <Tooltip
-                  title="View Demo"
+                  title={__("View Demo", 'regallery')}
                   placement="top"
                   arrow
                   enterDelay={500}
@@ -571,7 +572,7 @@ const TemplatesSelect: React.FC = () => {
             'button button-hero options-panel_body-button templates-select-button'
           }
         >
-          Browse Templates
+          {__("Browse Templates", 'regallery')}
         </Button>
       )}
     </>
@@ -581,9 +582,10 @@ const TemplatesSelect: React.FC = () => {
     <>
       {showHighlighter ? (
         <FeatureHighlighter
-          text={
-            'Look for a quick way to transform your gallery in seconds with our Pre-Designed Templates!'
-          }
+          text={__(
+            'Look for a quick way to transform your gallery in seconds with our Pre-Designed Templates!',
+            'regallery'
+          )}
         >
           {renderButton()}
         </FeatureHighlighter>
@@ -603,7 +605,7 @@ const TemplatesSelect: React.FC = () => {
       >
         <Box className={'reacg-templates-dialog__header'}>
           <div className={'reacg-templates-dialog__title'}>
-            Template Library
+            {__("Template Library", 'regallery')}
           </div>
           <IconButton
             disabled={isBusy}
@@ -626,7 +628,7 @@ const TemplatesSelect: React.FC = () => {
                   }
                   onClick={() => setActiveCategory(category)}
                 >
-                  {category}
+                  {__(category, 'regallery')}
                 </button>
               ))}
             </div>
@@ -638,7 +640,9 @@ const TemplatesSelect: React.FC = () => {
               >
                 {typeFilters.map((typeValue) => (
                   <option key={typeValue} value={typeValue}>
-                    {typeValue}
+                    {typeValue === ALL_TYPES
+                      ? __(typeValue, 'regallery')
+                      : typeValue || ''}
                   </option>
                 ))}
               </select>
@@ -647,7 +651,7 @@ const TemplatesSelect: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className={'reacg-templates-dialog__search-input'}
-                placeholder={'Search by title'}
+                placeholder={__("Search by title", 'regallery')}
               />
             </div>
           </div>
@@ -655,19 +659,19 @@ const TemplatesSelect: React.FC = () => {
             <>
               {renderTemplateSection(
                 filteredPreBuiltTemplates,
-                'Pre-Designed Templates',
+                __('Pre-Designed Templates', 'regallery'),
                 'pre-built',
                 'reacg-templates-dialog__section-pre-built-templates'
               )}
               {renderTemplateSection(
                 filteredMyTemplates,
-                'My Templates',
+                __('My Templates', 'regallery'),
                 'my',
                 'reacg-templates-dialog__section-my-templates'
               )}
             </>
           ) : (
-            <Box className={'reacg-templates-dialog__empty'}>No templates</Box>
+            <Box className={'reacg-templates-dialog__empty'}>{__("No templates", 'regallery')}</Box>
           )}
         </Box>
       </Dialog>
@@ -682,12 +686,10 @@ const TemplatesSelect: React.FC = () => {
         fullWidth
         className={'reacg-templates-confirm-dialog'}
       >
-        <DialogTitle>Replace existing media?</DialogTitle>
+        <DialogTitle>{__("Replace existing media?", 'regallery')}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Importing &ldquo;{pendingImportTemplate?.title}&rdquo; with images
-            will replace the current media items in this gallery. Your existing
-            files will remain in the Media Library.
+            {__("Importing &ldquo;", 'regallery')}{pendingImportTemplate?.title}{__("&rdquo; with images will replace the current media items in this gallery. Your existing files will remain in the Media Library.", 'regallery')}
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{padding: '8px 24px 16px'}}>
@@ -696,7 +698,7 @@ const TemplatesSelect: React.FC = () => {
             disabled={isBusy}
             onClick={() => setPendingImportTemplate(null)}
           >
-            Cancel
+            {__("Cancel", 'regallery')}
           </Button>
           <Button
             variant={'contained'}
@@ -727,7 +729,7 @@ const TemplatesSelect: React.FC = () => {
           width={'560'}
           height={'315'}
           src={previewDialogInfo.url}
-          title={'YouTube video player'}
+          title={__("YouTube video player", 'regallery')}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen

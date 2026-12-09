@@ -7,6 +7,7 @@ import {usePro} from 'contexts/ProContext';
 import {Section} from 'core-components/section';
 import {ICardsSettings} from 'data-structures';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface ICardsSettingsProps {
   settings: ICardsSettings;
@@ -34,14 +35,14 @@ const CardsSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'width'}
-                name={'Width'}
+                name={__("Width", 'regallery')}
                 value={width}
                 onChange={onInputValueChange}
                 min={0}
@@ -51,7 +52,7 @@ const CardsSettings = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'height'}
-                name={'Height'}
+                name={__("Height", 'regallery')}
                 value={height}
                 onChange={onInputValueChange}
                 min={0}
@@ -61,7 +62,7 @@ const CardsSettings = ({
             <Filter isLoading={isLoading}>
               <SliderControl
                 id={'perSlideOffset'}
-                name={'Per slide offset %'}
+                name={__("Per slide offset %", 'regallery')}
                 value={perSlideOffset}
                 min={2}
                 max={40}
@@ -76,7 +77,7 @@ const CardsSettings = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'animationSpeed'}
-                name={'Animation speed'}
+                name={__("Animation speed", 'regallery')}
                 value={animationSpeed}
                 pro={true}
                 onChange={

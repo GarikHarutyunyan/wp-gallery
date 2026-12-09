@@ -6,6 +6,7 @@ import {Section} from 'core-components/section/Section';
 import {AspectRatioOptions, IGridSettings} from 'data-structures';
 import {NumberControl, SelectControl, SwitchControl} from '../../controls';
 import {Filter} from '../Filter';
+import {__} from 'utils/i18n';
 
 interface IGridSettingsProps {
   settings: IGridSettings;
@@ -42,21 +43,17 @@ const GridSettings = ({
   return (
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <Section
-        header={'Layout Settings'}
+        header={__("Layout Settings", 'regallery')}
         className="reacg-tab-section"
         body={
           <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
             <Filter isLoading={isLoading}>
               <SwitchControl
                 id={'fillContainer'}
-                name={'Fill container'}
+                name={__("Fill container", 'regallery')}
                 tooltip={
                   <p>
-                    Choose how thumbnails are sized. Enable “Fill Container” to
-                    let thumbnails scale automatically to fill the available
-                    space using Image aspect ratio and Columns. Disable to set
-                    fixed Image width and height manually (container may not
-                    always be filled).
+                    {__("Choose how thumbnails are sized. Enable “Fill Container” to let thumbnails scale automatically to fill the available space using Image aspect ratio and Columns. Disable to set fixed Image width and height manually (container may not always be filled).", 'regallery')}
                   </p>
                 }
                 value={fillContainer}
@@ -66,21 +63,17 @@ const GridSettings = ({
             <Filter isLoading={isLoading}>
               <SelectControl
                 id={'imageFit'}
-                name={'Image fit'}
+                name={__("Image fit", 'regallery')}
                 tooltip={
                   <p>
-                    Choose how images fit their thumbnail box: Cover crops to
-                    fill the box (crop position can be changed for each image
-                    separately or in bulk during image edit), Auto height keeps
-                    original proportions by adjusting height, and Contain fits
-                    the entire image inside the box without cropping.
+                    {__("Choose how images fit their thumbnail box: Cover crops to fill the box (crop position can be changed for each image separately or in bulk during image edit), Auto height keeps original proportions by adjusting height, and Contain fits the entire image inside the box without cropping.", 'regallery')}
                   </p>
                 }
                 value={imageFit}
                 options={[
-                  {value: 'cover', title: 'Cover'},
-                  {value: 'auto-height', title: 'Auto height'},
-                  {value: 'contain', title: 'Contain'},
+                  {value: 'cover', title: __("Cover", 'regallery')},
+                  {value: 'auto-height', title: __("Auto height", 'regallery')},
+                  {value: 'contain', title: __("Contain", 'regallery')},
                 ]}
                 onChange={onInputValueChange}
               />
@@ -89,12 +82,12 @@ const GridSettings = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'alignment'}
-                  name={'Alignment'}
+                  name={__("Alignment", 'regallery')}
                   value={alignment}
                   options={[
-                    {value: 'top', title: 'Top'},
-                    {value: 'center', title: 'Center'},
-                    {value: 'bottom', title: 'Bottom'},
+                    {value: 'top', title: __("Top", 'regallery')},
+                    {value: 'center', title: __("Center", 'regallery')},
+                    {value: 'bottom', title: __("Bottom", 'regallery')},
                   ]}
                   onChange={onInputValueChange}
                 />
@@ -105,7 +98,7 @@ const GridSettings = ({
                 <Filter isLoading={isLoading}>
                   <SelectControl
                     id={'aspectRatio'}
-                    name={'Image aspect ratio'}
+                    name={__("Image aspect ratio", 'regallery')}
                     value={aspectRatio}
                     options={AspectRatioOptions}
                     onChange={onInputValueChange}
@@ -117,7 +110,7 @@ const GridSettings = ({
                 <Filter isLoading={isLoading}>
                   <NumberControl
                     id={'width'}
-                    name={'Image width'}
+                    name={__("Image width", 'regallery')}
                     value={width}
                     onChange={onInputValueChange}
                     min={0}
@@ -128,7 +121,7 @@ const GridSettings = ({
                   <Filter isLoading={isLoading}>
                     <NumberControl
                       id={'height'}
-                      name={'Image height'}
+                      name={__("Image height", 'regallery')}
                       value={height}
                       onChange={onInputValueChange}
                       min={0}
@@ -141,7 +134,7 @@ const GridSettings = ({
             <Filter isLoading={isLoading}>
               <NumberControl
                 id={'columns'}
-                name={'Columns'}
+                name={__("Columns", 'regallery')}
                 value={columns}
                 onChange={onInputValueChange}
                 min={1}

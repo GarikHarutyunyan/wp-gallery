@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import React, {ReactNode} from 'react';
 import {LabelWithTooltip} from './LabelWithTooltip';
+import {__} from 'utils/i18n';
 
 interface IPositionOption {
   title: string;
@@ -45,7 +46,7 @@ const PositionControl: React.FC<IPositionControlProps> = ({
           {options.map((pos) => (
             <FormControlLabel
               key={pos.value}
-              title={pos.title}
+              title={__(pos.title)}
               value={pos.value}
               control={
                 <Radio

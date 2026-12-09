@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum CaptionSource {
   TITLE = 'title',
   CAPTION = 'caption',
@@ -15,17 +16,17 @@ export enum CaptionSource {
 }
 
 export const CaptionSourceOptions = [
-  {value: CaptionSource.TITLE, title: 'Item Title'},
-  {value: CaptionSource.CAPTION, title: 'Item Caption'},
-  {value: CaptionSource.ALT, title: 'Item Alt'},
-  {value: CaptionSource.DESCRIPTION, title: 'Item Description'},
-  {value: CaptionSource.IMAGE_TITLE, title: 'Image Title'},
-  {value: CaptionSource.IMAGE_CAPTION, title: 'Image Caption'},
-  {value: CaptionSource.IMAGE_ALT, title: 'Image Alt'},
-  {value: CaptionSource.IMAGE_DESCRIPTION, title: 'Image Description'},
-  {value: CaptionSource.PRICE, title: 'Product Price', isPro: true},
-  {value: CaptionSource.AUTHOR, title: 'Author'},
-  {value: CaptionSource.DATECREATED, title: 'Date Created'},
-  {value: CaptionSource.EXIF, title: 'Image EXIF'},
-  {value: CaptionSource.CATEGORY, title: 'Category'},
+  {value: CaptionSource.TITLE, title: __("Item Title", 'regallery')},
+  {value: CaptionSource.CAPTION, title: __("Item Caption", 'regallery')},
+  {value: CaptionSource.ALT, title: __("Item Alt", 'regallery')},
+  {value: CaptionSource.DESCRIPTION, title: __("Item Description", 'regallery')},
+  {value: CaptionSource.IMAGE_TITLE, title: __("Image Title", 'regallery')},
+  {value: CaptionSource.IMAGE_CAPTION, title: __("Image Caption", 'regallery')},
+  {value: CaptionSource.IMAGE_ALT, title: __("Image Alt", 'regallery')},
+  {value: CaptionSource.IMAGE_DESCRIPTION, title: __("Image Description", 'regallery')},
+  {value: CaptionSource.PRICE, title: __("Product Price", 'regallery'), isPro: true},
+  {value: CaptionSource.AUTHOR, title: __("Author", 'regallery')},
+  {value: CaptionSource.DATECREATED, title: __("Date Created", 'regallery')},
+  {value: CaptionSource.EXIF, title: __("Image EXIF", 'regallery')},
+  {value: CaptionSource.CATEGORY, title: __("Category", 'regallery')},
 ];

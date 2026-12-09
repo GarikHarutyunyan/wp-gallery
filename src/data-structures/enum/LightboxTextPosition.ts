@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum LightboxTextPosition {
   TOP = 'top',
   BOTTOM = 'bottom',
@@ -6,8 +7,8 @@ export enum LightboxTextPosition {
 }
 
 export const LightboxTextPositionOptions = [
-  {value: LightboxTextPosition.TOP, title: 'Top'},
-  {value: LightboxTextPosition.BOTTOM, title: 'Bottom'},
-  {value: LightboxTextPosition.ABOVE, title: 'Above'},
-  {value: LightboxTextPosition.BELOW, title: 'Below'},
+  {value: LightboxTextPosition.TOP, title: __("Top", 'regallery')},
+  {value: LightboxTextPosition.BOTTOM, title: __("Bottom", 'regallery')},
+  {value: LightboxTextPosition.ABOVE, title: __("Above", 'regallery')},
+  {value: LightboxTextPosition.BELOW, title: __("Below", 'regallery')},
 ];

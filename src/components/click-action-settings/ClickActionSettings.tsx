@@ -10,6 +10,7 @@ import {
   ImageClickActionOptions,
 } from 'data-structures';
 import { ReactElement } from 'react';
+import {__} from 'utils/i18n';
 
 interface IClickActionSettingsProps {
   isLoading?: boolean;
@@ -33,16 +34,18 @@ const ClickActionSettings = ({ isLoading }: IClickActionSettingsProps) => {
     return (
       <>
         <p>
-          <b>{'Open Lightbox:'}</b>
-          {
-            ' Clicking an image opens a lightbox. You can adjust settings in the "Lightbox" tab.'
-          }
+          <b>{__('Open Lightbox:', 'regallery')}</b>{' '}
+          {__(
+            'Clicking an image opens a lightbox. You can adjust settings in the "Lightbox" tab.',
+            'regallery'
+          )}
         </p>
         <p>
-          <b>{'Open Link:'}</b>
-          {
-            ' Clicking an image redirects to a specified URL. The URL must be set by editing each image from "Media" section. '
-          }
+          <b>{__('Open Link:', 'regallery')}</b>{' '}
+          {__(
+            'Clicking an image redirects to a specified URL. The URL must be set by editing each image from "Media" section.',
+            'regallery'
+          )}
         </p>
       </>
     );
@@ -59,7 +62,7 @@ const ClickActionSettings = ({ isLoading }: IClickActionSettingsProps) => {
       <Filter isLoading={isLoading}>
         <SelectControl
           id={'clickAction'}
-          name={'Click action'}
+          name={__("Click action", 'regallery')}
           tooltip={renderClickActionInfo()}
           value={clickAction}
           options={ImageClickActionOptions}
@@ -71,7 +74,7 @@ const ClickActionSettings = ({ isLoading }: IClickActionSettingsProps) => {
           <Filter isLoading={isLoading}>
             <SwitchControl
               id={'openUrlInNewTab'}
-              name={'Open link in new tab'}
+              name={__("Open link in new tab", 'regallery')}
               value={openUrlInNewTab}
               onChange={onActionValueChange}
             />
@@ -79,7 +82,7 @@ const ClickActionSettings = ({ isLoading }: IClickActionSettingsProps) => {
           <Filter isLoading={isLoading}>
             <SelectControl
               id={'actionUrlSource'}
-              name={'Link source'}
+              name={__("Link source", 'regallery')}
               value={actionUrlSource}
               options={ActionURLSourceOptions}
               onChange={onActionValueChange}

@@ -8,6 +8,7 @@ import cardsLayoutScreenshot from './layout-screenshots/cards.webp';
 import coverflowLayoutScreenshot from './layout-screenshots/coverflow.webp';
 import justifiedLayoutScreenshot from './layout-screenshots/justified.webp';
 import scrollerLayoutScreenshot from './layout-screenshots/scroller.webp';
+import {__ , sprintf} from 'utils/i18n';
 
 const appendUtmMedium = (url: string, utm_medium?: string) => {
   if (!url || !utm_medium) {
@@ -56,7 +57,7 @@ const upgradeSecondaryButtonConfig = {
       >
         <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
       </svg>
-      UPGRADE
+      {__("UPGRADE", 'regallery')}
     </>
   ),
   color: '#6c58ff',
@@ -78,7 +79,7 @@ export const premiumConfig: AlertConfig = {
           fontWeight: 600,
         }}
       >
-        Upgrade Now
+        {__("Upgrade Now", 'regallery')}
       </div>
       <div
         style={{
@@ -87,7 +88,7 @@ export const premiumConfig: AlertConfig = {
           fontWeight: 600,
         }}
       >
-        Unlock PRO features
+        {__("Unlock PRO features", 'regallery')}
       </div>
       <div
         style={{
@@ -96,9 +97,9 @@ export const premiumConfig: AlertConfig = {
           margin: '0 0 16px 0',
         }}
       >
-        Get all PRO features for{' '}
+        {__("Get all PRO features for", 'regallery')}{' '}
         <span style={{ color: '#8769ff', fontWeight: 600 }}>
-          less than $2.50/month
+          {__("less than $2.50/month", 'regallery')}
         </span>
       </div>
       <div>
@@ -107,42 +108,42 @@ export const premiumConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Pre-Built Templates &amp; Template Library</span>
+          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>AI Automation for Text &amp; Metadata</span>
+          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Advanced Lightbox Options</span>
+          <span>{__("Advanced Lightbox Options", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>eCommerce &amp; Mixed Galleries</span>
+          <span>{__("eCommerce &amp; Mixed Galleries", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Branding, Watermarks &amp; White Labeling</span>
+          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Advanced Customization &amp; Premium Support</span>
+          <span>{__("Advanced Customization &amp; Premium Support", 'regallery')}</span>
         </div>
       </div>
     </>
@@ -157,7 +158,7 @@ export const premiumConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -168,7 +169,7 @@ export const premiumConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>Compare PRO Features</strong>
+        <strong>{__("Compare PRO Features", 'regallery')}</strong>
       </a>
     </center>
   ),
@@ -191,7 +192,7 @@ export const premiumConfig: AlertConfig = {
         >
           <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
         </svg>
-        <span>Upgrade</span>
+        <span>{__("Upgrade", 'regallery')}</span>
       </span>
     ),
     backgroundColor: '#6c58ff',
@@ -210,10 +211,10 @@ export const needHelpConfig: AlertConfig = {
       style={{ background: '#d1dae8', borderRadius: '50%', padding: '12px' }}
     />
   ),
-  title: 'Need Help?',
+  title: __("Need Help?", 'regallery'),
   utm_medium: 'need_help_dialog',
   description:
-    'We’re here 24/7. Reach out to us and we’ll get back to you promptly.',
+    __("We’re here 24/7. Reach out to us and we’ll get back to you promptly.", 'regallery'),
   additionalText: (utm_medium?: string) => (
     <center>
       <a
@@ -224,7 +225,7 @@ export const needHelpConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -235,12 +236,12 @@ export const needHelpConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>See all Features</strong>
+        <strong>{__("See all Features", 'regallery')}</strong>
       </a>
     </center>
   ),
   buttonConfig: {
-    label: 'CONTACT US',
+    label: __("CONTACT US", 'regallery'),
     backgroundColor: '#2540cc',
     width: '70%',
     onClick: () => {
@@ -260,9 +261,9 @@ export const newHereConfig: AlertConfig = {
       style={{ background: '#d1dae8', borderRadius: '50%', padding: '12px' }}
     />
   ),
-  title: 'Need a little help?',
+  title: __("Need a little help?", 'regallery'),
   description:
-    'If things feel unclear, no worries, our team is here to guide you step by step.',
+    __("If things feel unclear, no worries, our team is here to guide you step by step.", 'regallery'),
   utm_medium: 'new_here_dialog',
   additionalText: (utm_medium?: string) => (
     <center>
@@ -274,7 +275,7 @@ export const newHereConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -285,12 +286,12 @@ export const newHereConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>See all Features</strong>
+        <strong>{__("See all Features", 'regallery')}</strong>
       </a>
     </center>
   ),
   buttonConfig: {
-    label: 'CONTACT US',
+    label: __("CONTACT US", 'regallery'),
     backgroundColor: '#2540cc',
     width: '70%',
     onClick: () => {
@@ -312,8 +313,7 @@ export const errorConfig: AlertConfig = {
   ),
   description: (
     <>
-      Oops! Something went wrong. Just ping us, our support team is available
-      24/7 and happy to help.
+      {__("Oops! Something went wrong. Just ping us, our support team is available 24/7 and happy to help.", 'regallery')}
     </>
   ),
   utm_medium: 'error_dialog',
@@ -327,7 +327,7 @@ export const errorConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -338,12 +338,12 @@ export const errorConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>See all Features</strong>
+        <strong>{__("See all Features", 'regallery')}</strong>
       </a>
     </center>
   ),
   buttonConfig: {
-    label: 'CONTACT US',
+    label: __("CONTACT US", 'regallery'),
     backgroundColor: '#2540cc',
     width: '70%',
     onClick: () => {
@@ -365,7 +365,7 @@ export const specialOfferConfig: AlertConfig = {
           fontWeight: 600,
         }}
       >
-        Upgrade Now
+        {__("Upgrade Now", 'regallery')}
       </div>
       <div
         style={{
@@ -375,7 +375,7 @@ export const specialOfferConfig: AlertConfig = {
           fontWeight: 600,
         }}
       >
-        Unlock PRO features
+        {__("Unlock PRO features", 'regallery')}
       </div>
       <div>
         <div style={{ margin: '5px 0' }}>
@@ -383,46 +383,46 @@ export const specialOfferConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Pre-Built Templates &amp; Template Library</span>
+          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>AI Automation for Text &amp; Metadata</span>
+          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Advanced Lightbox Options</span>
+          <span>{__("Advanced Lightbox Options", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>eCommerce &amp; Mixed Galleries</span>
+          <span>{__("eCommerce &amp; Mixed Galleries", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Branding, Watermarks &amp; White Labeling</span>
+          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>Advanced Customization &amp; Premium Support</span>
+          <span>{__("Advanced Customization &amp; Premium Support", 'regallery')}</span>
         </div>
       </div>
       <div style={{ paddingTop: '18px', fontSize: '12px' }}>
-        Use code <CopyableCode text="DISCOUNT60" /> to{' '}
+        {__("Use code", 'regallery')} <CopyableCode text="DISCOUNT60" /> {__("to", 'regallery')}{' '}
         <span
           style={{
             color: '#8769ff',
@@ -430,9 +430,9 @@ export const specialOfferConfig: AlertConfig = {
             fontWeight: 600,
           }}
         >
-          get 60% off
+          {__("get 60% off", 'regallery')}
         </span>{' '}
-        Re Gallery Pro - for a limited time only!
+        {__("Re Gallery Pro - for a limited time only!", 'regallery')}
       </div>
     </>
   ),
@@ -446,7 +446,7 @@ export const specialOfferConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -457,12 +457,12 @@ export const specialOfferConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>See all Features</strong>
+        <strong>{__("See all Features", 'regallery')}</strong>
       </a>
     </center>
   ),
   buttonConfig: {
-    label: 'Upgrade',
+    label: __("Upgrade", 'regallery'),
     backgroundColor: '#8769ff',
     width: '100%',
     onClick: (utm_medium?: string) => {
@@ -497,7 +497,7 @@ export const getProLayoutDialogConfig = (
             textAlign: 'center',
           }}
         >
-          Upgrade Now
+          {__("Upgrade Now", 'regallery')}
         </div>
         <div
           style={{
@@ -508,7 +508,7 @@ export const getProLayoutDialogConfig = (
             textAlign: 'center',
           }}
         >
-          Unlock this PRO layout
+          {__("Unlock this PRO layout", 'regallery')}
         </div>
         <div
           style={{
@@ -518,9 +518,9 @@ export const getProLayoutDialogConfig = (
             marginBottom: '25px',
           }}
         >
-          Get this layout and all PRO features for{' '}
+          {__("Get this layout and all PRO features for", 'regallery')}{' '}
           <div style={{ color: '#8769ff', fontWeight: 600 }}>
-            less than $2.50/month
+            {__("less than $2.50/month", 'regallery')}
           </div>
         </div>
         {layoutPreviewByType[layoutType] && (
@@ -548,7 +548,7 @@ export const getProLayoutDialogConfig = (
           )}
           target="_blank"
         >
-          <strong>View a Demo</strong>
+          <strong>{__("View a Demo", 'regallery')}</strong>
         </a>{' '}
         |{' '}
         <a
@@ -559,7 +559,7 @@ export const getProLayoutDialogConfig = (
           )}
           target="_blank"
         >
-          <strong>Compare PRO Features</strong>
+          <strong>{__("Compare PRO Features", 'regallery')}</strong>
         </a>
       </center>
     ),
@@ -582,7 +582,7 @@ export const getProLayoutDialogConfig = (
           >
             <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
           </svg>
-          <span>Upgrade</span>
+          <span>{__("Upgrade", 'regallery')}</span>
         </span>
       ),
       backgroundColor: '#6c58ff',
@@ -637,15 +637,18 @@ export const freeTrialFormIntro = ({
       </span>
       <div>
         <div className="free-trial-intro-banner-title">
-          No credit card required
+          {__("No credit card required", 'regallery')}
         </div>
         <div className="free-trial-intro-banner-subtitle">
-          Try all PRO features risk-free for {getTrialDays()} days.
+          {sprintf(
+            __('Try all PRO features risk-free for %d days.', 'regallery'),
+            getTrialDays()
+          )}
         </div>
       </div>
     </div>
     <div className="free-trial-email-label">
-      Enter your email to get started
+      {__("Enter your email to get started", 'regallery')}
     </div>
     <div className="trial-email-input-wrap">
       <svg
@@ -670,7 +673,7 @@ export const freeTrialFormIntro = ({
             onEnterPress(utm_medium);
           }
         }}
-        placeholder="youremail@domain.com"
+        placeholder={__("youremail@domain.com", 'regallery')}
       />
     </div>
     {trialSubmitError && (
@@ -686,26 +689,26 @@ export const freeTrialConfig: AlertConfig = {
   showFreeTrialForm: true,
   description: (
     <>
-      <div className="free-trial-heading-kicker">Start Free Trial</div>
-      <div className="free-trial-heading-title">Unlock PRO features</div>
+      <div className="free-trial-heading-kicker">{__("Start Free Trial", 'regallery')}</div>
+      <div className="free-trial-heading-title">{__("Unlock PRO features", 'regallery')}</div>
       <div className="free-trial-heading-subtitle">
-        with a {`${getTrialDays()}-day`} free trial
+        {sprintf(__('with a %d-day free trial', 'regallery'), getTrialDays())}
       </div>
       <div className="free-trial-heading-description">
-        Get full access to all PRO features.
+        {__("Get full access to all PRO features.", 'regallery')}
       </div>
       <div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>Pre-Built Templates &amp; Template Library</span>
+          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
         </div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>AI Automation for Text &amp; Metadata</span>
+          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
         </div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>Branding, Watermarks &amp; White Labeling</span>
+          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
         </div>
       </div>
     </>
@@ -720,7 +723,7 @@ export const freeTrialConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>View a Demo</strong>
+        <strong>{__("View a Demo", 'regallery')}</strong>
       </a>{' '}
       |{' '}
       <a
@@ -731,7 +734,7 @@ export const freeTrialConfig: AlertConfig = {
         )}
         target="_blank"
       >
-        <strong>Compare PRO Features</strong>
+        <strong>{__("Compare PRO Features", 'regallery')}</strong>
       </a>
     </center>
   ),
@@ -755,7 +758,7 @@ export const freeTrialConfig: AlertConfig = {
           <path d="M12 8H8.5a2.5 2.5 0 1 1 0-5c2 0 3.5 2 3.5 5Z"></path>
           <path d="M12 8h3.5a2.5 2.5 0 1 0 0-5c-2 0-3.5 2-3.5 5Z"></path>
         </svg>
-        <span>START FREE TRIAL</span>
+        <span>{__("START FREE TRIAL", 'regallery')}</span>
       </span>
     ),
     backgroundColor: '#8769ff',
@@ -783,7 +786,7 @@ export const getFreeTrialLayoutConfig = (
             textAlign: 'center',
           }}
         >
-          Start Free Trial
+          {__("Start Free Trial", 'regallery')}
         </div>
         <div
           style={{
@@ -794,7 +797,7 @@ export const getFreeTrialLayoutConfig = (
             textAlign: 'center',
           }}
         >
-          Unlock this PRO layout
+          {__("Unlock this PRO layout", 'regallery')}
         </div>
         <div
           style={{
@@ -805,7 +808,7 @@ export const getFreeTrialLayoutConfig = (
             fontWeight: 600,
           }}
         >
-          with a {`${getTrialDays()}-day`} free trial
+          {sprintf(__('with a %d-day free trial', 'regallery'), getTrialDays())}
         </div>
         <div
           style={{
@@ -815,7 +818,7 @@ export const getFreeTrialLayoutConfig = (
             marginBottom: '25px',
           }}
         >
-          Get this layout and all PRO features.
+          {__("Get this layout and all PRO features.", 'regallery')}
         </div>
         {layoutPreviewByType[layoutType] && (
           <img
@@ -842,7 +845,7 @@ export const getFreeTrialLayoutConfig = (
           )}
           target="_blank"
         >
-          <strong>View a Demo</strong>
+          <strong>{__("View a Demo", 'regallery')}</strong>
         </a>{' '}
         |{' '}
         <a
@@ -853,7 +856,7 @@ export const getFreeTrialLayoutConfig = (
           )}
           target="_blank"
         >
-          <strong>Compare PRO Features</strong>
+          <strong>{__("Compare PRO Features", 'regallery')}</strong>
         </a>
       </center>
     ),
@@ -877,7 +880,7 @@ export const getFreeTrialLayoutConfig = (
             <path d="M12 8H8.5a2.5 2.5 0 1 1 0-5c2 0 3.5 2 3.5 5Z"></path>
             <path d="M12 8h3.5a2.5 2.5 0 1 0 0-5c-2 0-3.5 2-3.5 5Z"></path>
           </svg>
-          <span>START FREE TRIAL</span>
+          <span>{__("START FREE TRIAL", 'regallery')}</span>
         </span>
       ),
       backgroundColor: '#8769ff',

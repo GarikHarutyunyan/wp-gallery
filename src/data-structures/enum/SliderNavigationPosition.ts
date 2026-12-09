@@ -1,4 +1,5 @@
 import { ISelectOption } from 'components/controls/SelectControl';
+import {__} from 'utils/i18n';
 
 export enum SliderNavigationPosition {
   INSIDE = 'inside',
@@ -6,6 +7,6 @@ export enum SliderNavigationPosition {
 }
 
 export const SliderNavigationPositionOptions: ISelectOption[] = [
-  {value: SliderNavigationPosition.INSIDE, title: 'Inside'},
-  {value: SliderNavigationPosition.OUTSIDE, title: 'Outside'},
+  {value: SliderNavigationPosition.INSIDE, title: __("Inside", 'regallery')},
+  {value: SliderNavigationPosition.OUTSIDE, title: __("Outside", 'regallery')},
 ];

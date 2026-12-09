@@ -16,6 +16,7 @@ import {
 } from '../../controls';
 import {Filter} from '../Filter';
 import {useHoverEffectHelper} from 'hooks/useHoverEffectHelper';
+import {__} from 'utils/i18n';
 
 interface IGridAppearanceSettingsProps {
   settings: IGridSettings;
@@ -59,14 +60,14 @@ const GridAppearanceSettings = ({
     <Paper elevation={0} sx={{textAlign: 'left'}}>
       <>
         <Section
-          header={'Container'}
+          header={__("Container", 'regallery')}
           className="reacg-tab-section"
           body={
             <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'backgroundColor'}
-                  name={'Background color'}
+                  name={__("Background color", 'regallery')}
                   value={backgroundColor}
                   onChange={onInputValueChange}
                 />
@@ -74,7 +75,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'containerPadding'}
-                  name="Padding (px)"
+                  name={__("Padding (px)", 'regallery')}
                   min={0}
                   max={100}
                   value={containerPadding}
@@ -85,14 +86,14 @@ const GridAppearanceSettings = ({
           }
         />
         <Section
-          header={'Items'}
+          header={__("Items", 'regallery')}
           className="reacg-tab-section"
           body={
             <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'gap'}
-                  name={'Spacing (px)'}
+                  name={__("Spacing (px)", 'regallery')}
                   value={gap}
                   min={0}
                   max={100}
@@ -102,7 +103,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'itemBorder'}
-                  name="Border (px)"
+                  name={__("Border (px)", 'regallery')}
                   min={0}
                   max={100}
                   value={itemBorder}
@@ -117,7 +118,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'itemBackgroundColor'}
-                  name="Background color"
+                  name={__("Background color", 'regallery')}
                   value={itemBackgroundColor}
                   pro={true}
                   onChange={
@@ -130,7 +131,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'itemBorderRadius'}
-                  name="Border radius (%)"
+                  name={__("Border radius (%)", 'regallery')}
                   min={0}
                   value={itemBorderRadius}
                   max={50}
@@ -146,14 +147,14 @@ const GridAppearanceSettings = ({
           }
         />
         <Section
-          header={'Media'}
+          header={__("Media", 'regallery')}
           className="reacg-tab-section"
           body={
             <Grid container columns={24} rowSpacing={2} columnSpacing={4}>
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'hoverEffect'}
-                  name={'Hover effect'}
+                  name={__("Hover effect", 'regallery')}
                   value={hoverEffect}
                   options={HoverEffectOptions}
                   {...useHoverEffectHelper(hoverEffect)}
@@ -174,11 +175,10 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SelectControl
                   id={'loadedEffect'}
-                  name={'Loaded effect'}
+                  name={__("Loaded effect", 'regallery')}
                   tooltip={
                     <p>
-                      The animation effect used to display the media, once it
-                      has loaded.
+                      {__("The animation effect used to display the media, once it has loaded.", 'regallery')}
                     </p>
                   }
                   value={loadedEffect || 'none'}
@@ -191,7 +191,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'padding'}
-                  name="Border (px)"
+                  name={__("Border (px)", 'regallery')}
                   min={0}
                   max={100}
                   value={padding}
@@ -206,7 +206,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <ColorControl
                   id={'paddingColor'}
-                  name="Border color"
+                  name={__("Border color", 'regallery')}
                   value={paddingColor}
                   pro={true}
                   onChange={
@@ -219,7 +219,7 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SliderControl
                   id={'borderRadius'}
-                  name="Border radius (%)"
+                  name={__("Border radius (%)", 'regallery')}
                   min={0}
                   value={borderRadius}
                   max={50}
@@ -229,12 +229,11 @@ const GridAppearanceSettings = ({
               <Filter isLoading={isLoading}>
                 <SwitchControl
                   id={'showVideoCover'}
-                  name={'Show video cover'}
+                  name={__("Show video cover", 'regallery')}
                   value={showVideoCover}
                   tooltip={
                     <p>
-                      Enable this to display the cover image for video items,
-                      otherwise the video will be shown.
+                      {__("Enable this to display the cover image for video items, otherwise the video will be shown.", 'regallery')}
                     </p>
                   }
                   onChange={onInputValueChange}

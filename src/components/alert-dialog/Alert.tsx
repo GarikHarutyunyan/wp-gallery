@@ -3,6 +3,7 @@ import { Button } from 'core-components/button';
 import { useEffect, useState } from 'react';
 import { freeTrialFormIntro, getTrialDays } from './AlertDialog.constants';
 import { AlertConfig } from './AlertDialog.types';
+import {__} from 'utils/i18n';
 
 interface IAlertProps {
   config: AlertConfig;
@@ -247,7 +248,7 @@ const Alert = ({ config }: IAlertProps) => {
           component={'div'}
           className={'trial-success-state__title'}
         >
-          Success!
+          {__("Success!", 'regallery')}
         </Typography>
         <Typography
           variant={'body1'}
@@ -336,7 +337,7 @@ const Alert = ({ config }: IAlertProps) => {
                 gap: '8px',
               }}
             >
-              <span>SUBMITTING...</span>
+              <span>{__("SUBMITTING...", 'regallery')}</span>
             </span>
           ) : (
             label

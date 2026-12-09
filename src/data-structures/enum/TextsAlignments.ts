@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum TextsAlignment {
   TOP = 'start',
   CENTER = 'center',
@@ -5,7 +6,7 @@ export enum TextsAlignment {
 }
 
 export const TextsAlignmentOptions = [
-  {value: TextsAlignment.TOP, title: 'Top'},
-  {value: TextsAlignment.CENTER, title: 'Center'},
-  {value: TextsAlignment.BOTTOM, title: 'Bottom'},
+  {value: TextsAlignment.TOP, title: __("Top", 'regallery')},
+  {value: TextsAlignment.CENTER, title: __("Center", 'regallery')},
+  {value: TextsAlignment.BOTTOM, title: __("Bottom", 'regallery')},
 ];

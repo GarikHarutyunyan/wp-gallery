@@ -1,3 +1,4 @@
+import {__} from 'utils/i18n';
 export enum LightboxImageAnimation {
   FADE = 'fade',
   BLUR = 'blur',
@@ -9,11 +10,11 @@ export enum LightboxImageAnimation {
 }
 
 export const LightboxImageAnimationOptions = [
-  {value: LightboxImageAnimation.FADE, title: 'Fade'},
-  {value: LightboxImageAnimation.BLUR, title: 'Blur'},
-  {value: LightboxImageAnimation.SLIDEH, title: 'Slide Horizontal'},
-  {value: LightboxImageAnimation.SLIDEV, title: 'Slide Vertical'},
-  {value: LightboxImageAnimation.ZOOM, title: 'Zoom'},
-  {value: LightboxImageAnimation.FLIP, title: 'Flip'},
-  {value: LightboxImageAnimation.ROTATE, title: 'Rotate'},
+  {value: LightboxImageAnimation.FADE, title: __("Fade", 'regallery')},
+  {value: LightboxImageAnimation.BLUR, title: __("Blur", 'regallery')},
+  {value: LightboxImageAnimation.SLIDEH, title: __("Slide Horizontal", 'regallery')},
+  {value: LightboxImageAnimation.SLIDEV, title: __("Slide Vertical", 'regallery')},
+  {value: LightboxImageAnimation.ZOOM, title: __("Zoom", 'regallery')},
+  {value: LightboxImageAnimation.FLIP, title: __("Flip", 'regallery')},
+  {value: LightboxImageAnimation.ROTATE, title: __("Rotate", 'regallery')},
 ];

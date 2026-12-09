@@ -11,6 +11,7 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import {Box, Menu, MenuItem, Tab, Tabs, Tooltip} from '@mui/material';
 import clsx from 'clsx';
 import {Aligner} from 'core-components/aligner';
+import {__} from 'utils/i18n';
 import React, {
   useEffect,
   useLayoutEffect,
@@ -48,20 +49,20 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
     () => [
       {
         value: 'gallery',
-        label: 'Gallery',
-        menuLabel: 'Gallery',
+        label: __('Gallery', 'regallery'),
+        menuLabel: __('Gallery', 'regallery'),
         icon: <PhotoLibrary />,
       },
       {
         value: 'text-metadata',
-        label: 'Content',
-        menuLabel: 'Content',
+        label: __('Content', 'regallery'),
+        menuLabel: __('Content', 'regallery'),
         icon: <TextFieldsOutlined />,
       },
       {
         value: 'appearance',
-        label: 'Appearance',
-        menuLabel: 'Appearance',
+        label: __('Appearance', 'regallery'),
+        menuLabel: __('Appearance', 'regallery'),
         icon: <PaletteOutlined />,
       },
       {
@@ -71,37 +72,41 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
             title={
               hideLightboxOptions ? (
                 <p>
-                  To enable Lightbox, change the <strong>Click action</strong>{' '}
-                  from <strong>Gallery Layout Settings</strong>.
+                  {__('To enable Lightbox, change the', 'regallery')}{' '}
+                  <strong>{__('Click action', 'regallery')}</strong>{' '}
+                  {__('from', 'regallery')}{' '}
+                  <strong>{__('Gallery Layout Settings', 'regallery')}</strong>.
                 </p>
               ) : (
                 ''
               )
             }
           >
-            <span>Lightbox</span>
+            <span>{__('Lightbox', 'regallery')}</span>
           </Tooltip>
         ),
-        menuLabel: 'Lightbox',
+        menuLabel: __('Lightbox', 'regallery'),
         icon: <Fullscreen />,
         isDisabled: hideLightboxOptions,
         tooltip: hideLightboxOptions ? (
           <p>
-            To enable Lightbox, change the <strong>Click action</strong> from{' '}
-            <strong>Gallery Layout Settings</strong>.
+            {__('To enable Lightbox, change the', 'regallery')}{' '}
+            <strong>{__('Click action', 'regallery')}</strong>{' '}
+            {__('from', 'regallery')}{' '}
+            <strong>{__('Gallery Layout Settings', 'regallery')}</strong>.
           </p>
         ) : undefined,
       },
       {
         value: 'navigation',
-        label: 'Navigation',
-        menuLabel: 'Navigation',
+        label: __('Navigation', 'regallery'),
+        menuLabel: __('Navigation', 'regallery'),
         icon: <OpenWith />,
       },
       {
         value: 'protection',
-        label: 'Protection',
-        menuLabel: 'Protection',
+        label: __('Protection', 'regallery'),
+        menuLabel: __('Protection', 'regallery'),
         icon: <LockOutlined />,
       },
     ],
@@ -223,7 +228,7 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
       })}
       ref={actionsRef}
     >
-      <Tooltip title={'Save options'}>
+      <Tooltip title={__('Save options', 'regallery')}>
         <span>
           <LoadingButton
             loading={isSaving}
@@ -242,13 +247,13 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
                 'reacg-settings-panel-tabs__action-button_text': showText,
               }
             )}
-            aria-label="Save options"
+            aria-label={__('Save options', 'regallery')}
           >
-            {showText ? 'Save options' : <SaveOutlined />}
+            {showText ? __('Save options', 'regallery') : <SaveOutlined />}
           </LoadingButton>
         </span>
       </Tooltip>
-      <Tooltip title={'Reset options'}>
+      <Tooltip title={__('Reset options', 'regallery')}>
         <span>
           <LoadingButton
             loading={isReseting}
@@ -264,9 +269,9 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
                 'reacg-settings-panel-tabs__action-button_text': showText,
               }
             )}
-            aria-label="Reset options"
+            aria-label={__('Reset options', 'regallery')}
           >
-            {showText ? 'Reset' : <RestartAltOutlined />}
+            {showText ? __('Reset', 'regallery') : <RestartAltOutlined />}
           </LoadingButton>
         </span>
       </Tooltip>
@@ -298,7 +303,7 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
               onClick={(event) => setOverflowMenuAnchor(event.currentTarget)}
             >
               <MoreHorizOutlined />
-              <span>More</span>
+              <span>{__('More', 'regallery')}</span>
             </button>
           ) : null}
         </Box>
@@ -329,7 +334,7 @@ const SettingsPanelTabs: React.FC<ISettingsPanelTabsProps> = ({
             )}
           >
             <MoreHorizOutlined />
-            <span>More</span>
+            <span>{__("More", 'regallery')}</span>
           </button>
         </Box>
       </Box>

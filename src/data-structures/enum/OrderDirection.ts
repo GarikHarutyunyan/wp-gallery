@@ -1,4 +1,5 @@
 import {ISelectOption} from 'components/controls';
+import {__} from 'utils/i18n';
 
 export enum OrderDirection {
   ASC = 'asc',
@@ -6,6 +7,6 @@ export enum OrderDirection {
 }
 
 export const OrderDirectionOptions: ISelectOption[] = [
-  {value: OrderDirection.ASC, title: 'Ascending'},
-  {value: OrderDirection.DESC, title: 'Descending'},
+  {value: OrderDirection.ASC, title: __("Ascending", 'regallery')},
+  {value: OrderDirection.DESC, title: __("Descending", 'regallery')},
 ];

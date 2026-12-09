@@ -1,4 +1,5 @@
 import {IPositionOption} from 'components/controls';
+import {__} from 'utils/i18n';
 
 export enum Position {
   TOPLEFT = 'top-left',
@@ -13,13 +14,13 @@ export enum Position {
 }
 
 export const PositionOptions: IPositionOption[] = [
-  {value: Position.TOPLEFT, title: 'Top Left'},
-  {value: Position.TOPCENTER, title: 'Top Center'},
-  {value: Position.TOPRIGHT, title: 'Top Right'},
-  {value: Position.MIDDLLEFT, title: 'Middle Left'},
-  {value: Position.MIDDLECENTER, title: 'Middle Center'},
-  {value: Position.MIDDLERIGHT, title: 'Middle Right'},
-  {value: Position.BOTTOMLEFT, title: 'Bottom Left'},
-  {value: Position.BOTTOMCENTER, title: 'Bottom Center'},
-  {value: Position.BOTTOMRIGHT, title: 'Bottom Right'},
+  {value: Position.TOPLEFT, title: __("Top Left", 'regallery')},
+  {value: Position.TOPCENTER, title: __("Top Center", 'regallery')},
+  {value: Position.TOPRIGHT, title: __("Top Right", 'regallery')},
+  {value: Position.MIDDLLEFT, title: __("Middle Left", 'regallery')},
+  {value: Position.MIDDLECENTER, title: __("Middle Center", 'regallery')},
+  {value: Position.MIDDLERIGHT, title: __("Middle Right", 'regallery')},
+  {value: Position.BOTTOMLEFT, title: __("Bottom Left", 'regallery')},
+  {value: Position.BOTTOMCENTER, title: __("Bottom Center", 'regallery')},
+  {value: Position.BOTTOMRIGHT, title: __("Bottom Right", 'regallery')},
 ];

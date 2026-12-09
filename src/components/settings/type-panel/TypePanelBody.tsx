@@ -4,9 +4,10 @@ import React from 'react';
 import {TemplatesSelect} from '../TemplatesSelect';
 import {useSettings} from '../useSettings';
 import {TypeOption} from './TypeOption';
-import {GalleryTypeOptions} from './TypePanel.utils';
+import {getGalleryTypeOptions} from './TypePanel.utils';
 import {TypePanelSelect} from './TypePanelSelect';
 import {TemplateImage} from './images/TemplateImage';
+import {__} from 'utils/i18n';
 
 interface ITypePanelBodyProps {
   isMedium: boolean;
@@ -36,10 +37,10 @@ const TypePanelBody: React.FC<ITypePanelBodyProps> = ({
           </div>
           <div className={'reacg-templates-library-row__description'}>
             <div className={'reacg-templates-library-row__title'}>
-              Template Library
+              {__('Template Library', 'regallery')}
             </div>
             <div className={'reacg-templates-library-row__subtitle'}>
-              Choose from 70+ ready-made gallery designs.
+              {__('Choose from 70+ ready-made gallery designs.', 'regallery')}
             </div>
           </div>
         </div>
@@ -49,7 +50,7 @@ const TypePanelBody: React.FC<ITypePanelBodyProps> = ({
         <TypePanelSelect value={type} onChange={onChange} />
       ) : (
         <Aligner className={'type-option__wrapper'} align={Align.SPACE_AROUND}>
-          {GalleryTypeOptions.map(({value, title, image, isPro}) => {
+          {getGalleryTypeOptions().map(({value, title, image, isPro}) => {
             return (
               <TypeOption
                 key={title}
