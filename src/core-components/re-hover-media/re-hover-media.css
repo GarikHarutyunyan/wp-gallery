@@ -26,6 +26,13 @@
   z-index: 2;
 }
 
+/* Hide cover play button when hover video/embed is shown */
+.reacg-gallery :has(> .re-hover-media--video):hover > .gallery__video-icon,
+.reacg-gallery :has(> .re-hover-media--embed):hover > .gallery__video-icon {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Second Image: Fade */
 .reacg-gallery [class*='_image-fade'] .re-hover-media {
   opacity: 0;
