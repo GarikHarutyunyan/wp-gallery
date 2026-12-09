@@ -12,6 +12,15 @@
   z-index: 1;
 }
 
+/* Keep titles, captions, buttons, watermarks, and video icons above hover media */
+.reacg-gallery
+  .re-image__wrapper:has(.re-hover-media)
+  > :not(.re-image):not(.gallery__video):not(.re-hover-media):not(
+    .re-image__placeholder
+  ) {
+  z-index: 2;
+}
+
 /* Second Image: Fade */
 .reacg-gallery [class*='_image-fade'] .re-hover-media {
   opacity: 0;
