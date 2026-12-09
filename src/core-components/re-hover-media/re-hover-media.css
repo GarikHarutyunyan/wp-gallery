@@ -13,8 +13,22 @@
 }
 
 .re-hover-media--embed {
-  border: 0;
+  overflow: hidden;
   background-color: #000;
+}
+
+.re-hover-media--embed-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: auto;
+  min-width: 100%;
+  min-height: 100%;
+  display: block;
+  border: 0;
+  pointer-events: none;
 }
 
 /* Keep titles, captions, buttons, watermarks, and video icons above hover media */

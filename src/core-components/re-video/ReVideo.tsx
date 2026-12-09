@@ -149,10 +149,7 @@ const ReVideo = ({
       typeof settings?.showVideoControls === 'boolean'
         ? settings.showVideoControls
         : false;
-    const embedSrc = buildEmbedGridUrl(
-      item?.original?.url || '',
-      showControls
-    );
+    const embedSrc = buildEmbedGridUrl(item?.original?.url || '', showControls);
     const isAutoHeight = coverImageProps?.style?.height === 'auto';
     const isContain = coverImageProps?.style?.objectFit === 'contain';
     const ratio =

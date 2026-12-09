@@ -144,29 +144,53 @@ const ReHoverMedia = ({
       const coverUrl = item.sizes?.length
         ? getLargestSrcItem(item.sizes).src
         : undefined;
+      const ratio =
+        item.original?.width && item.original?.height
+          ? `${item.original.width} / ${item.original.height}`
+          : '16 / 9';
+      const isContain = style?.objectFit === 'contain';
       return (
-        <iframe
-          ref={iframeRef}
+        <div
           className="re-hover-media re-hover-media--embed"
-          src={
-            hasHoveredEmbed
-              ? buildEmbedGridUrl(item.original.url, false, true)
-              : undefined
-          }
-          title={item.alt || item.title || 'Embedded video'}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
           style={{
             ...style,
             ...(coverUrl
               ? {
                   backgroundImage: `url(${coverUrl})`,
-                  backgroundSize: 'cover',
+                  backgroundSize: isContain ? 'contain' : 'cover',
+                  backgroundRepeat: 'no-repeat',
                   backgroundPosition: item.crop_position || 'center center',
                 }
               : {}),
           }}
-        />
+        >
+          <iframe
+            ref={iframeRef}
+            className="re-hover-media--embed-iframe"
+            src={
+              hasHoveredEmbed
+                ? buildEmbedGridUrl(item.original.url, false, true)
+                : undefined
+            }
+            title={item.alt || item.title || 'Embedded video'}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            style={
+              isContain
+                ? {
+                    position: 'relative',
+                    top: 0,
+                    left: 0,
+                    transform: 'none',
+                    width: '100%',
+                    height: '100%',
+                    minWidth: 0,
+                    minHeight: 0,
+                  }
+                : {aspectRatio: ratio}
+            }
+          />
+        </div>
       );
     }
 

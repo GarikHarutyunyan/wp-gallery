@@ -821,6 +821,7 @@ const GridImage = ({
             showVideoCover={settings?.showVideoCover}
             sizes={`${imageRequestSize}px`}
             wrapperRef={wrapperRef}
+            style={isContain ? {objectFit: 'contain'} : undefined}
           />
           <Watermark />
           {showTitle &&
