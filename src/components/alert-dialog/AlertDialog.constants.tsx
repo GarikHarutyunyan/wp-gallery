@@ -108,14 +108,14 @@ export const premiumConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
+          <span>{__("Pre-Built Templates & Template Library", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
+          <span>{__("AI Automation for Text & Metadata", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
@@ -129,21 +129,21 @@ export const premiumConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("eCommerce &amp; Mixed Galleries", 'regallery')}</span>
+          <span>{__("eCommerce & Mixed Galleries", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
+          <span>{__("Branding, Watermarks & White Labeling", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Advanced Customization &amp; Premium Support", 'regallery')}</span>
+          <span>{__("Advanced Customization & Premium Support", 'regallery')}</span>
         </div>
       </div>
     </>
@@ -383,14 +383,14 @@ export const specialOfferConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
+          <span>{__("Pre-Built Templates & Template Library", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
+          <span>{__("AI Automation for Text & Metadata", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
@@ -404,21 +404,21 @@ export const specialOfferConfig: AlertConfig = {
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("eCommerce &amp; Mixed Galleries", 'regallery')}</span>
+          <span>{__("eCommerce & Mixed Galleries", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
+          <span>{__("Branding, Watermarks & White Labeling", 'regallery')}</span>
         </div>
         <div style={{ margin: '5px 0' }}>
           <span
             className="dashicons dashicons-yes"
             style={{ color: '#8769ff', margin: '3px 3px 3px 0' }}
           ></span>
-          <span>{__("Advanced Customization &amp; Premium Support", 'regallery')}</span>
+          <span>{__("Advanced Customization & Premium Support", 'regallery')}</span>
         </div>
       </div>
       <div style={{ paddingTop: '18px', fontSize: '12px' }}>
@@ -700,15 +700,15 @@ export const freeTrialConfig: AlertConfig = {
       <div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>{__("Pre-Built Templates &amp; Template Library", 'regallery')}</span>
+          <span>{__("Pre-Built Templates & Template Library", 'regallery')}</span>
         </div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>{__("AI Automation for Text &amp; Metadata", 'regallery')}</span>
+          <span>{__("AI Automation for Text & Metadata", 'regallery')}</span>
         </div>
         <div className="free-trial-feature-item">
           <span className="dashicons dashicons-yes free-trial-feature-icon"></span>
-          <span>{__("Branding, Watermarks &amp; White Labeling", 'regallery')}</span>
+          <span>{__("Branding, Watermarks & White Labeling", 'regallery')}</span>
         </div>
       </div>
     </>

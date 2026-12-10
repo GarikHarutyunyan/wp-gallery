@@ -689,7 +689,7 @@ const TemplatesSelect: React.FC = () => {
         <DialogTitle>{__("Replace existing media?", 'regallery')}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {__("Importing &ldquo;", 'regallery')}{pendingImportTemplate?.title}{__("&rdquo; with images will replace the current media items in this gallery. Your existing files will remain in the Media Library.", 'regallery')}
+            {__("Importing “", 'regallery')}{pendingImportTemplate?.title}{__("” with images will replace the current media items in this gallery. Your existing files will remain in the Media Library.", 'regallery')}
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{padding: '8px 24px 16px'}}>
